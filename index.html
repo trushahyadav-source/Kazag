@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<script>try{var __t=localStorage.getItem('kagaz.theme');document.documentElement.setAttribute('data-theme',__t==='dark'?'dark':__t==='auto'?'':'light')}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kagaz – Family Document Vault</title>
+<meta name="claude:search" content="Kagaz is a family document vault with simple big-text mode, a first-time tour, per-paper reminder times, renewal checklists, phone-calendar reminders, search inside photos, scanning several papers at once, an access log, profile sign-up, a mandatory PIN lock, expiry and renewal alerts, AI photo reading, multi-page papers, groups such as a vehicle or home, backup and restore, Kahan Rakha history, a 12-month renewal checkup, optional encryption, optional family sync across phones, who-is-handling-the-renewal and change history for each paper, and a Kahan Rakha tab that remembers where household things are kept and answers by typing or voice (English, Hindi, Gujarati). Add Aadhaar, PAN, insurance, passport and other papers with a photo and expiry date, see which are expired or due soon, filter by family member, share details, and open an emergency view with key documents. Looks like a tidy paper folder with stamp-style expiry badges. Similar to DigiLocker or a document organiser.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Hind:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#eef1f5;--card:#fff;--ink:#1b2740;--mute:#5b6678;--line:#d9dee7;--brand:#0f5c55;--brandtxt:#fff;--ok:#1f7a4d;--warn:#a86400;--bad:#b3261e;--okbg:#e3f3ea;--warnbg:#fdf0d8;--badbg:#fbe4e2;--shadow:0 1px 2px rgba(27,39,64,.08);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a28;--card:#1b2538;--ink:#e8edf6;--mute:#9aa6bb;--line:#2e3a52;--brand:#4fb3a5;--brandtxt:#08201d;--ok:#6fd3a0;--warn:#f0b85a;--bad:#ff8f86;--okbg:#17332a;--warnbg:#3a2d12;--badbg:#3d1c1a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121a28;--card:#1b2538;--ink:#e8edf6;--mute:#9aa6bb;--line:#2e3a52;--brand:#4fb3a5;--brandtxt:#08201d;--ok:#6fd3a0;--warn:#f0b85a;--bad:#ff8f86;--okbg:#17332a;--warnbg:#3a2d12;--badbg:#3d1c1a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Hind,system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',Hind,system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 110px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.top h1{font-size:30px;font-weight:800}
+.top small{display:block;color:var(--mute);font-size:14px;font-family:Hind,sans-serif;font-weight:400}
+.sos{background:var(--bad);color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:600}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--brand);color:var(--brandtxt);border-color:var(--brand)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border-radius:10px;padding:10px 12px;box-shadow:var(--shadow);border-left:5px solid var(--line);text-align:left;border-top:0;border-right:0;border-bottom:0}
+.stat b{display:block;font:800 26px 'Bricolage Grotesque',sans-serif}
+.stat span{font-size:13px;color:var(--mute)}
+.stat.bad{border-left-color:var(--bad)}.stat.warn{border-left-color:var(--warn)}.stat.ok{border-left-color:var(--ok)}
+.stat[aria-pressed=true]{outline:2px solid var(--ink)}
+.search{width:100%;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 14px;margin-bottom:14px}
+.list{display:grid;gap:10px}
+.doc{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:10px;padding:12px;box-shadow:var(--shadow);width:100%;text-align:left;border:0}
+.ic{flex:none;width:46px;height:46px;border-radius:8px;background:var(--bg);display:grid;place-items:center;font-size:22px}
+.doc .m{flex:1;min-width:0}
+.doc h3{font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doc p{margin:0;color:var(--mute);font-size:14px}
+.stamp{flex:none;text-align:center;border:2px solid currentColor;border-radius:6px;padding:3px 8px;transform:rotate(-3deg);font:800 13px/1.15 'Bricolage Grotesque',sans-serif;min-width:64px}
+.stamp i{display:block;font:500 11px Hind,sans-serif;font-style:normal}
+.stamp.ok{color:var(--ok);background:var(--okbg)}.stamp.warn{color:var(--warn);background:var(--warnbg)}.stamp.bad{color:var(--bad);background:var(--badbg)}.stamp.none{color:var(--mute)}
+.empty{text-align:center;color:var(--mute);padding:40px 10px;background:var(--card);border-radius:10px}
+.fab{position:fixed;right:max(16px,calc(50% - 364px));bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--brand);color:var(--brandtxt);border:0;border-radius:999px;padding:14px 22px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.ov{position:fixed;inset:0;background:rgba(10,16,28,.55);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:92%;overflow:auto;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+.sheet h2{font-size:22px;margin-bottom:12px}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+.in{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 12px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.btn{border:0;border-radius:10px;padding:11px 18px;font-weight:600;background:var(--brand);color:var(--brandtxt)}
+.btn.g{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.btn.d{background:var(--bad);color:#fff}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.img{width:100%;border-radius:10px;border:1px solid var(--line);margin:8px 0}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.kv span:first-child{color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:14px;z-index:40}
+.em{border:2px solid var(--bad);border-radius:12px;padding:10px 14px;margin-bottom:10px}
+.tabs{display:flex;gap:6px;background:var(--card);padding:4px;border-radius:12px;margin-bottom:14px;box-shadow:var(--shadow)}
+.tabs button{flex:1;border:0;background:none;border-radius:9px;padding:9px;font-weight:600;color:var(--mute)}
+.tabs button[aria-pressed=true]{background:var(--brand);color:var(--brandtxt)}
+.ask{display:flex;gap:8px;margin-bottom:12px}.ask .search{flex:1;margin:0;min-width:0}
+.mic{flex:none;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 12px;min-height:44px}
+.loc{background:var(--okbg);border-radius:10px;padding:12px 14px;margin:8px 0;font-weight:600}
+.doc p.w{white-space:normal;color:var(--ink)}
+.lock{min-height:80vh;display:grid;place-items:center;text-align:center}.lk{max-width:300px}
+.dots{display:flex;gap:14px;justify-content:center;margin:18px 0}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--brand)}.dots i.f{background:var(--brand)}
+.pad{display:grid;grid-template-columns:repeat(3,76px);gap:12px;justify-content:center}
+.pad button{height:64px;border-radius:50%;border:1px solid var(--line);background:var(--card);font:600 24px 'Bricolage Grotesque',sans-serif}
+.err{color:var(--bad);min-height:24px;margin:0}
+.alerts{background:var(--badbg);border:1px solid var(--bad);border-radius:12px;padding:12px 14px;margin-bottom:14px}.alerts h2{font-size:18px;margin-bottom:6px}
+.arow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px dashed var(--line)}.arow small{color:var(--mute);font-size:14px}.arow .btn{padding:8px 16px;flex:none}
+.pages{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.pg{position:relative}.pg img{height:96px;border-radius:8px;border:1px solid var(--line);display:block}.pg button{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;border:0;background:var(--bad);color:#fff;font-size:16px;line-height:1}
+.tabs button{font-size:14px;padding:9px 4px}
+.alerts.soft{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border-color:var(--line)}
+:root{--hero1:#0b4f49;--hero2:#218579;--tile:#e3f0ee;--ring:rgba(15,92,85,.2);--shadow:0 1px 2px rgba(27,39,64,.06),0 6px 18px rgba(27,39,64,.07)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hero1:#0c3e3a;--hero2:#1f7f74;--tile:#24334a}}
+:root[data-theme="dark"]{--hero1:#0c3e3a;--hero2:#1f7f74;--tile:#24334a}
+body{background:radial-gradient(900px 420px at 50% -180px,var(--tile),transparent 70%),var(--bg)}
+.wrap{padding-top:12px}
+.top{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;border-radius:22px;padding:16px;margin-bottom:16px;flex-wrap:wrap;box-shadow:0 10px 26px rgba(11,79,73,.3);position:relative;overflow:hidden}
+.top::after{content:"";position:absolute;right:-34px;top:-46px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.09);pointer-events:none}
+.top>*{position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:48px;height:48px;flex:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.28))}
+.top h1{font-size:28px;color:#fff;line-height:1.1}
+.top small{color:rgba(255,255,255,.85);font-size:13px;line-height:1.3;display:block}
+.top .mic{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:13px;min-width:42px;min-height:42px;font-size:18px;padding:0 10px}
+.top .sos{flex:1 1 100%;background:#fff;color:#b3261e;border:0;border-radius:13px;padding:11px;font-weight:700;margin-top:4px}
+.tabs{padding:5px;border-radius:16px}
+.tabs button{border-radius:12px;transition:background .15s,color .15s}
+.tabs button[aria-pressed=true]{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;box-shadow:0 2px 8px rgba(11,79,73,.3)}
+.chip{padding:7px 15px;box-shadow:var(--shadow)}
+.stat{border-radius:16px;padding:12px 14px;border-left:0;border-top:4px solid var(--line)}
+.stat b{font-size:30px}.stat.bad{border-top-color:var(--bad)}.stat.warn{border-top-color:var(--warn)}.stat.ok{border-top-color:var(--ok)}
+.stat.bad b{color:var(--bad)}.stat.warn b{color:var(--warn)}.stat.ok b{color:var(--ok)}
+.search{border-radius:14px;padding:12px 16px;box-shadow:var(--shadow)}
+.doc{border-radius:16px;padding:13px;border-left:5px solid var(--line);transition:transform .12s}
+.doc:active{transform:scale(.99)}
+.doc.s-bad{border-left-color:var(--bad)}.doc.s-warn{border-left-color:var(--warn)}.doc.s-ok{border-left-color:var(--ok)}
+.ic{width:50px;height:50px;border-radius:14px;background:var(--tile);font-size:24px}
+.stamp{border-radius:8px}
+.empty{border-radius:16px;border:1px dashed var(--line);background:transparent}
+.alerts{border-radius:16px}
+.fab{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:15px 24px;box-shadow:0 8px 22px rgba(11,79,73,.4)}
+.sheet{border-radius:24px 24px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+.sheet::before{content:"";display:block;width:42px;height:5px;border-radius:3px;background:var(--line);margin:-6px auto 12px}
+.btn{border-radius:12px;padding:12px 20px;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;box-shadow:0 2px 8px rgba(11,79,73,.22)}
+.btn.g{background:var(--bg);color:var(--ink);box-shadow:none}.btn.d{background:var(--bad);color:#fff;box-shadow:none}
+.in:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--ring)}
+.biglogo{display:grid;place-items:center;margin-bottom:8px}.biglogo .logo{width:78px;height:78px}
+.lk h1{font-size:34px}
+.pad button{box-shadow:var(--shadow);transition:transform .1s,background .1s}.pad button:active{background:var(--tile);transform:scale(.94)}
+.av{width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;display:grid;place-items:center;font:800 32px 'Bricolage Grotesque',sans-serif;margin:0 auto 8px}
+.idbox{background:var(--tile);border-radius:14px;padding:12px 14px;text-align:center;margin:12px 0}.idbox small{display:block;color:var(--mute);font-size:13px}.idbox b{font:800 22px 'Bricolage Grotesque',sans-serif;letter-spacing:.04em}
+.ck{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 2px;border-bottom:1px dashed var(--line);font-size:15px}.ck.done{color:var(--mute);text-decoration:line-through}
+.chk{display:flex;gap:8px;align-items:center;font-weight:400;margin:12px 0}.chk input{width:20px;height:20px}
+html.simple body{font-size:19px}html.simple .stats,html.simple .chips,html.simple .tabs button:nth-child(3),html.simple .top .mic[data-a="fam"],html.simple .alerts.soft{display:none}
+html.simple .btn{padding:15px 22px;font-size:18px}html.simple .doc{padding:17px}html.simple .doc h3{font-size:21px}html.simple .doc p{font-size:16px}html.simple .stamp{font-size:15px}html.simple .tabs button{font-size:17px;padding:13px 4px}html.simple .top .mic{min-width:50px;min-height:50px;font-size:22px}
+.camb{display:inline-flex;align-items:center;gap:6px;cursor:pointer;margin:8px 8px 0 0}
+:root{--bg:#ffffff;--tile:#eaf4f2;--line:#dde5ea;--shadow:0 1px 2px rgba(27,39,64,.05),0 6px 18px rgba(27,39,64,.06)}
+body{background:var(--bg)}
+.doc{border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tabs,.alerts.soft,.seg{border:1px solid var(--line)}
+.seg{display:flex;gap:6px;background:var(--card);padding:4px;border-radius:14px;margin:6px 0 4px}.seg button{flex:1;border:0;background:none;border-radius:10px;padding:9px 4px;font-weight:600;color:var(--mute)}.seg button[aria-pressed=true]{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff}
+.top .mic{min-width:40px;min-height:40px;padding:0 8px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+var TYPES={aadhaar:['Aadhaar','🪪',1],pan:['PAN card','💳',1],passport:['Passport','🛂',1],dl:['Driving licence','🚗',1],voter:['Voter ID','🗳️',0],insurance:['Health insurance','🏥',1],vins:['Vehicle insurance','🛵',0],puc:['PUC certificate','🌿',0],rc:['Vehicle RC','📄',0],lic:['LIC / life policy','🛡️',1],fd:['FD / investment','🏦',0],school:['School / degree','🎓',0],property:['Property papers','🏠',0],other:['Other','📁',0]};
+var KEY='kagaz.v1',S,view={member:'all',filter:'all',q:'',modal:null,toast:'',confirmDel:false,tab:'papers',wq:'',room:'all',lang:'en-IN'};
+function today(){var d=new Date();d.setHours(0,0,0,0);return d}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function plus(n){var d=today();d.setDate(d.getDate()+n);return iso(d)}
+function seed(){return{members:[{id:'m1',name:'Me'},{id:'m2',name:'Papa'},{id:'m3',name:'Mummy'}],docs:[
+{id:'d1',type:'aadhaar',name:'Aadhaar',member:'m1',num:'XXXX XXXX 4821',exp:'',img:''},
+{id:'d2',type:'passport',name:'Passport',member:'m1',num:'Z1234567',exp:plus(48),img:'',loc:'Blue box, top shelf of the bedroom almirari'},
+{id:'d3',type:'vins',name:'Activa insurance',member:'m2',num:'POL-77120934',exp:plus(-6),img:''},
+{id:'d4',type:'insurance',name:'Family health cover',member:'m3',num:'HDF-9982110',exp:plus(210),img:''},
+{id:'d5',type:'puc',name:'PUC – GJ-01 car',member:'m2',num:'',exp:plus(19),img:''},
+{id:'d6',type:'dl',name:'Driving licence',member:'m2',num:'GJ01 2019 0045521',exp:plus(900),img:''}],items:seedItems()}}
+function seedItems(){return[{id:'i1',name:'Spare house key',room:'Hall',spot:'Hook behind the main door',by:'m2',img:'',date:plus(-40)},{id:'i2',name:'Diwali decorations',room:'Store room',spot:'Red trunk on top of the loft',by:'m3',img:'',date:plus(-300)},{id:'i3',name:'Nani’s gold box',room:'Bedroom',spot:'Locker inside Papa’s almirari, bottom shelf',by:'m3',img:'',date:plus(-90)},{id:'i4',name:'Guest bedding',room:'Store room',spot:'Box under the guest bed',by:'m3',img:'',date:plus(-120)}]}
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}if(!S||!S.docs)S=seed();if(!S.items)S.items=seedItems()}
+function save(){syncPush();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Photo too large to save – try a smaller one')}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function days(d){if(!d.exp)return null;return Math.round((new Date(d.exp+'T00:00:00')-today())/864e5)}
+function status(d){var n=days(d);if(n===null)return{c:'none',a:'No expiry',b:'lifetime',k:'ok'};if(n<0)return{c:'bad',a:'EXPIRED',b:-n+' d ago',k:'bad'};if(n<=60)return{c:'warn',a:n+' days',b:'left',k:'warn'};return{c:'ok',a:n>=365?(n/365).toFixed(1)+' yrs':n+' days',b:'left',k:'ok'}}
+function mname(id){var m=S.members.filter(function(x){return x.id===id})[0];return m?m.name:'—'}
+function toast(t){view.toast=t;render();setTimeout(function(){view.toast='';render()},2200)}
+function fmt(s){return s?new Date(s+'T00:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):'No expiry'}
+function render(){if(view.auth){return authRender()}if(view.locked){return lockRender()}
+ var cnt={bad:0,warn:0,ok:0};
+ var scope=S.docs.filter(function(d){return(view.member==='all'||d.member===view.member)&&(view.grp==='all'||d.grp===view.grp)});
+ scope.forEach(function(d){var k=status(d).k;cnt[k]++});
+ var q=view.q.toLowerCase();
+ var list=scope.filter(function(d){return(view.filter==='all'||status(d).k===view.filter)&&(!q||(d.name+' '+d.num+' '+TYPES[d.type][0]+' '+mname(d.member)+' '+(d.txt||'')+' '+(d.grp||'')+' '+(d.loc||'')).toLowerCase().indexOf(q)>-1)})
+  .sort(function(a,b){var x=days(a),y=days(b);return(x===null?1e9:x)-(y===null?1e9:y)});
+ var h='<div class="top"><div class="brand">'+LOGO+'<div><h1>Kagaz</h1><small>'+esc(PROF?'Hi '+PROF.name+'. ':'')+'Your family’s papers, in one safe place</small></div></div><span style="display:flex;gap:8px"><button class="mic" data-a="theme" aria-label="Switch dark mode">'+(isDark()?'☀️':'🌙')+'</button><button class="mic" data-a="me" aria-label="My account">👤</button><button class="mic" data-a="fam" aria-label="Family sync">'+(SYNC.state==='on'?'👪✓':'👪')+'</button><button class="mic" data-a="pin" aria-label="PIN lock">🔒</button></span><button class="sos" data-a="em">🚨 Emergency papers</button></div>';
+ h+=tabsHtml();if(view.tab==='where'){h+=whereView()}else if(view.tab==='plan'){h+=checkupView()}else{h+='<div class="chips"><button class="chip" aria-pressed="'+(view.member==='all')+'" data-a="mem" data-v="all">Everyone</button>'+S.members.map(function(m){return'<button class="chip" aria-pressed="'+(view.member===m.id)+'" data-a="mem" data-v="'+m.id+'">'+esc(m.name)+'</button>'}).join('')+'<button class="chip" data-a="addm">+ Add person</button></div>';
+ h+=groupChips();h+=alertsHtml();h+='<div class="stats">'+[['bad','Expired'],['warn','Due soon'],['ok','All good']].map(function(s){return'<button class="stat '+s[0]+'" aria-pressed="'+(view.filter===s[0])+'" data-a="flt" data-v="'+s[0]+'"><b>'+cnt[s[0]]+'</b><span>'+s[1]+'</span></button>'}).join('')+'</div>';
+ h+='<input class="search" type="search" placeholder="Search papers, numbers, names or words in photos" value="'+esc(view.q)+'" aria-label="Search" id="q">';if(SAMP){h+='<div class="chips">'+'<button class="chip" data-a="multi">📚 Scan several papers</button>'+(idxCount()?'<button class="chip" data-a="index">🔎 Make my photos searchable ('+idxCount()+')</button>':'')+'</div>'}
+ h+='<div class="list">'+(list.length?list.map(docRow).join(''):'<div class="empty">No papers here yet.<br>Tap “Add paper” to scan your first one.</div>')+'</div>';
+ h+='<button class="fab" data-a="add">+ Add paper</button>';
+ }
+ h+=modal()+(view.toast?'<div class="toast" role="status">'+esc(view.toast)+'</div>':'');
+ var f=document.activeElement,wasQ=f&&(f.id==='q'||f.id==='wq'),pos=wasQ?f.selectionStart:0;
+ document.getElementById('app').innerHTML=h;
+ if(wasQ){var n=document.getElementById(f.id);n.focus();n.setSelectionRange(pos,pos)}
+}
+var ROOMS={'Hall':'🛋️','Bedroom':'🛏️','Kitchen':'🍳','Puja room':'🪔','Store room':'📦','Terrace':'🌤️','Office':'💼','Other':'📍'};
+var LANGS=['en-IN','hi-IN','gu-IN'],LN={'en-IN':'English','hi-IN':'Hindi','gu-IN':'Gujarati'},LS={'en-IN':'EN','hi-IN':'हिं','gu-IN':'ગુ'};
+function tabsHtml(){return'<div class="tabs"><button aria-pressed="'+(view.tab==='papers')+'" data-a="tab" data-v="papers">📄 Papers</button><button aria-pressed="'+(view.tab==='where')+'" data-a="tab" data-v="where">📍 Kahan Rakha</button></div>'}
+function norm(s){return s.toLowerCase().replace(/\b(where|is|are|my|the|kahan|kaha|hai|kidhar|rakha|rakhi|mera|meri|ka|ki|ko)\b/g,' ').replace(/ક્યાં|છે|મારું|મારો/g,' ').trim()}
+function whereResults(){var toks=norm(view.wq).split(/\s+/).filter(Boolean),out=[];
+ S.items.slice().sort(function(a,b){return(b.date||'')<(a.date||'')?-1:1}).forEach(function(i){out.push({k:'item',id:i.id,name:i.name,room:i.room,spot:i.spot,by:i.by,date:i.date,ic:ROOMS[i.room]||'📍',hay:(i.name+' '+i.room+' '+i.spot+' '+mname(i.by)).toLowerCase()})});
+ S.docs.forEach(function(d){if(d.loc)out.push({k:'doc',id:d.id,name:d.name,room:'Paper',spot:d.loc,by:d.member,date:'',ic:TYPES[d.type][1],hay:(d.name+' '+d.loc+' '+TYPES[d.type][0]+' '+mname(d.member)).toLowerCase()})});
+ return out.filter(function(r){return(view.room==='all'||r.room===view.room)&&toks.every(function(t){return r.hay.indexOf(t)>-1})})}
+function whereView(){var rs=whereResults();
+ var h='<div class="ask"><input class="search" id="wq" type="search" placeholder="Ask: where is the passport?" aria-label="Find an item" value="'+esc(view.wq)+'"><button class="mic" data-a="voice" aria-label="Search by voice">🎤</button><button class="mic" data-a="lang" aria-label="Voice language">'+LS[view.lang]+'</button></div>';
+ h+='<div class="chips"><button class="chip" aria-pressed="'+(view.room==='all')+'" data-a="room" data-v="all">All rooms</button>'+roomList().map(function(r){return'<button class="chip" aria-pressed="'+(view.room===r)+'" data-a="room" data-v="'+esc(r)+'">'+(ROOMS[r]||'📍')+' '+esc(r)+'</button>'}).join('')+'</div>';
+ h+='<div class="list">'+(rs.length?rs.map(function(r){return'<button class="doc" data-a="'+(r.k==='item'?'openi':'open')+'" data-v="'+r.id+'"><span class="ic">'+r.ic+'</span><span class="m"><h3>'+esc(r.name)+'</h3><p class="w">'+esc(r.room)+' › '+esc(r.spot||'no details')+'</p><p>Kept by '+esc(mname(r.by))+(r.date?' · '+fmt(r.date):'')+'</p></span></button>'}).join(''):'<div class="empty">'+(view.wq||view.room!=='all'?'Nothing found. Try fewer words, or add it with “Add item”.':'Nothing saved yet.<br>Tap “Add item” and note where you put something.')+'</div>')+'</div>';
+ return h+'<button class="fab" data-a="addi">+ Add item</button>'}
+function voice(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast('Voice search isn’t available here – please type');return}
+ try{var r=new SR();r.lang=view.lang;r.onresult=function(e){view.wq=e.results[0][0].transcript;render()};r.onerror=function(){toast('Couldn’t hear that – try again or type')};r.start();toast('Listening in '+LN[view.lang]+'…')}catch(x){toast('Voice isn’t available here – please type')}}
+function snapItem(){var f=view.modal.f;f.name=val('i_name');f.room=val('i_room');f.spot=val('i_spot');f.by=val('i_by')}
+var PIN=null,pinbuf='',pmsg='',tries=0,until=0;
+function hashPin(p,s){if(!(window.crypto&&crypto.subtle&&window.TextEncoder))return Promise.resolve('x'+btoa(s+p));return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s+':'+p)).then(function(d){return Array.from(new Uint8Array(d)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')})}
+function lockRender(){var dots='';for(var i=0;i<4;i++)dots+='<i class="'+(i<pinbuf.length?'f':'')+'"></i>';
+ var keys=['1','2','3','4','5','6','7','8','9','','0','⌫'].map(function(k){return k===''?'<span></span>':'<button data-a="k" data-v="'+k+'" aria-label="'+(k==='⌫'?'Delete':k)+'">'+k+'</button>'}).join('');
+ document.getElementById('app').innerHTML='<div class="lock"><div class="lk"><div class="biglogo">'+LOGO+'</div><h1>Kagaz</h1><p style="color:var(--mute)">Welcome back'+(PROF?', '+esc(PROF.name):'')+'. Enter your 4-digit PIN to open your family’s papers</p><div class="dots" aria-label="'+pinbuf.length+' of 4 digits entered">'+dots+'</div><p class="err" role="alert">'+esc(pmsg)+'</p><div class="pad">'+keys+'</div>'+(PROF?'<p class="note" style="margin-top:16px">Login ID: '+esc(fmtPhone(PROF.phone))+'</p>':'')+'<p style="margin-top:8px"><button class="chip" data-a="forgot">Forgot PIN?</button></p></div></div>'}
+function press(v){if(!view.locked)return;if(Date.now()<until){pmsg='Too many tries. Please wait a few seconds.';pinbuf='';lockRender();return}
+ pmsg='';if(v==='⌫')pinbuf=pinbuf.slice(0,-1);else if(pinbuf.length<4)pinbuf+=v;lockRender();
+ if(pinbuf.length===4){var tried=pinbuf;hashPin(tried,PIN.s).then(function(h){if(h===PIN.h){view.locked=false;pinbuf='';tries=0;pmsg='';render();checkAlerts()}else{tries++;pinbuf='';if(tries>=5){until=Date.now()+30000;tries=0;pmsg='Too many tries. Wait 30 seconds.'}else pmsg='Wrong PIN. Try again.';lockRender()}})}}
+var PROF=null;
+function dueBucket(n){return n<0?'x':n<=7?'7':n<=30?'30':n<=60?'60':null}
+function alertsHtml(){var due=S.docs.filter(function(d){var n=days(d);return n!==null&&n<=60}).sort(function(a,b){return days(a)-days(b)}).slice(0,4),np='Notification' in window?Notification.permission:'unsupported',h='';
+ if(due.length)h+='<div class="alerts"><h2>Needs your attention</h2>'+due.map(function(d){var n=days(d);return'<div class="arow"><span><b>'+TYPES[d.type][1]+' '+esc(d.name)+'</b><br><small>'+esc(mname(d.member))+' · '+(n<0?'expired '+(-n)+' days ago':n===0?'expires today':'expires in '+n+' days')+(d.handler?' · '+esc(d.handler)+' is handling it':'')+'</small></span><span style="display:flex;gap:6px;flex:none">'+(d.handler?'':'<button class="btn g" data-a="claim" data-v="'+d.id+'">I’ll handle it</button>')+'<button class="btn" data-a="renew" data-v="'+d.id+'">Renew</button></span></div>'}).join('')+'</div>';
+ if(np==='default')h+='<div class="alerts soft"><span>Get a phone alert before papers expire.</span><button class="btn g" data-a="notif">Turn on alerts</button></div>';
+ return h}
+function checkAlerts(){if(!S||view.locked||view.auth)return;if(!('Notification' in window)||Notification.permission!=='granted')return;S.notified=S.notified||{};var ch=false;
+ S.docs.forEach(function(d){var n=days(d);if(n===null)return;var b=dueBucket(n);if(!b)return;var k=d.id+':'+b+':'+d.exp;if(S.notified[k])return;S.notified[k]=1;ch=true;
+  try{new Notification('Kagaz: '+d.name,{body:(n<0?'Expired '+(-n)+' days ago':n===0?'Expires today':'Expires in '+n+' days')+' ('+fmt(d.exp)+'). Open Kagaz to renew.'})}catch(e){}});
+ if(ch)save()}
+function snapAuth(){view.af=view.af||{};['a_name','a_phone','a_pin','a_conf'].forEach(function(k){var e=document.getElementById(k);if(e)view.af[k]=e.value})}
+function authRender(){snapAuth();var f=view.af,m=view.auth,er='<p class="err" role="alert">'+esc(view.aerr||'')+'</p>';
+ function fld(id,l,a){return'<label for="'+id+'">'+l+'</label><input class="in" id="'+id+'" '+a+' value="'+esc(f[id]||'')+'">'}
+ var pa='type="password" inputmode="numeric" maxlength="4" autocomplete="off"',pins=fld('a_pin',m==='forgot'?'New 4-digit PIN':'Create a 4-digit PIN',pa)+fld('a_conf','Type the PIN again',pa),
+  ph=fld('a_phone','Mobile number','inputmode="tel" autocomplete="tel" placeholder="10-digit number"'),bt='style="width:100%;margin-top:10px"';
+ document.getElementById('app').innerHTML='<div class="lock"><div class="lk" style="max-width:340px;text-align:left">'+(m==='forgot'?'<h1>Reset your PIN</h1><p style="color:var(--mute)">Enter the mobile number you signed up with, then choose a new PIN.</p>'+ph+pins+er+'<button class="btn" '+bt+' data-a="areset">Save new PIN</button><button class="btn g" '+bt+' data-a="aback">Back</button>':'<h1>Welcome to Kagaz</h1><p style="color:var(--mute)">Create your profile and a PIN. You will need them each time you open your family’s papers.</p>'+fld('a_name','Your name','autocomplete="name"')+ph+pins+er+'<button class="btn" '+bt+' data-a="acreate">Create my vault</button><p class="note">Your details stay on this device.</p>')+'</div></div>'}
+function authSubmit(mode){snapAuth();var f=view.af,ph=(f.a_phone||'').replace(/\D/g,'').slice(-10),p=f.a_pin||'',c=f.a_conf||'';
+ if(mode==='new'&&!(f.a_name||'').trim()){view.aerr='Please enter your name.';return authRender()}
+ if(!/^\d{10}$/.test(ph)){view.aerr='Enter a 10-digit mobile number.';return authRender()}
+ if(mode==='forgot'&&ph!==PROF.phone){view.aerr='That number doesn’t match this account.';return authRender()}
+ if(!/^\d{4}$/.test(p)){view.aerr='The PIN must be exactly 4 digits.';return authRender()}
+ if(p!==c){view.aerr='The two PINs don’t match.';return authRender()}
+ var salt=String(Math.random()).slice(2);
+ hashPin(p,salt).then(function(h){PIN={h:h,s:salt};if(mode==='new')PROF={name:f.a_name.trim(),phone:ph};try{localStorage.setItem('kagaz.pin',JSON.stringify(PIN));localStorage.setItem('kagaz.profile',JSON.stringify(PROF))}catch(e){}view.auth='';view.af={};view.aerr='';view.locked=false;render();checkAlerts()})}
+var KS=['docs','items','members'],SAMPLE_D=['d1','d2','d3','d4','d5','d6'],SAMPLE_I=['i1','i2','i3','i4'],DB=null,UNS=[],REM={},chain={},shadow={docs:{},items:{},members:{}},SYNC={state:'off',err:'',me:'',canWrite:null,lf:0,got:{},timer:null,local:null};
+function localSave(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function hasSamples(){return S.docs.some(function(x){return SAMPLE_D.indexOf(x.id)>-1})||S.items.some(function(x){return SAMPLE_I.indexOf(x.id)>-1})}
+function fail(e){var n=Date.now();if(n-SYNC.lf<4000)return;SYNC.lf=n;toast(e&&e.code==='invalid_argument'?'Couldn’t save to the family vault. You may have view-only access, or a photo is too big.':'Sync problem. Changes are saved on this phone only.')}
+function qset(k,id,json){var key=k+id;chain[key]=(chain[key]||Promise.resolve()).then(function(){return DB&&DB.doc('kg_'+k+'/'+id).set(JSON.parse(json))}).catch(fail)}
+function qdel(k,id){var key=k+id;chain[key]=(chain[key]||Promise.resolve()).then(function(){return DB&&DB.doc('kg_'+k+'/'+id).delete()}).catch(fail)}
+function syncPush(){if(SYNC.state!=='on'||!DB)return;KS.forEach(function(k){var cur={};(S[k]||[]).forEach(function(o){cur[o.id]=JSON.stringify(o)});Object.keys(cur).forEach(function(id){if(shadow[k][id]!==cur[id]){shadow[k][id]=cur[id];qset(k,id,cur[id])}});Object.keys(shadow[k]).forEach(function(id){if(!(id in cur)){delete shadow[k][id];qdel(k,id)}})})}
+function killSync(){clearTimeout(SYNC.timer);UNS.forEach(function(u){try{u()}catch(e){}});UNS=[];DB=null}
+function stopSync(){killSync();SYNC.state='off';try{localStorage.removeItem('kagaz.sync')}catch(e){}}
+function onSnap(k,snap){if(snap.metadata.fromCache)return;var arr=snap.docs.map(function(d){return JSON.parse(JSON.stringify(d.data()))});shadow[k]={};arr.forEach(function(o){shadow[k][o.id]=JSON.stringify(o)});REM[k]=arr;
+ if(SYNC.state==='connecting'){SYNC.got[k]=true;if(!KS.every(function(x){return SYNC.got[x]}))return;clearTimeout(SYNC.timer);SYNC.state='on';
+  var empty=KS.every(function(x){return REM[x].length===0}),L=SYNC.local;
+  if(empty){S.docs=L.docs.filter(function(x){return SAMPLE_D.indexOf(x.id)<0});S.items=L.items.filter(function(x){return SAMPLE_I.indexOf(x.id)<0});S.members=L.members;save();toast('Family vault created. Share the link with your family')}
+  else{KS.forEach(function(x){S[x]=REM[x]});localSave();toast('Joined your family vault')}
+  try{localStorage.setItem('kagaz.sync','1')}catch(e){}render();return}
+ S[k]=arr;localSave();render()}
+function startSync(){if(SYNC.state==='on'||SYNC.state==='connecting')return;
+ if(!(window.claude&&window.claude.use)){SYNC.state='unavailable';render();return}
+ SYNC.state='connecting';SYNC.err='';SYNC.got={};SYNC.local={docs:S.docs.slice(),items:S.items.slice(),members:S.members.slice()};render();
+ SYNC.timer=setTimeout(function(){if(SYNC.state==='connecting'){killSync();SYNC.state='error';SYNC.err='Couldn’t reach the family vault yet. Check your connection and try again.';render()}},10000);
+ window.claude.use('db').then(function(db){if(!db){killSync();SYNC.state='unavailable';render();return}DB=db;
+  KS.forEach(function(k){UNS.push(db.collection('kg_'+k).onSnapshot(function(snap){onSnap(k,snap)},function(e){if(SYNC.state==='off')return;killSync();SYNC.state='error';SYNC.err='Sync stopped ('+((e&&e.code)||'error')+'). Your papers are still saved on this phone.';render()}))});
+  window.claude.use('user').then(function(u){if(!u)return;u.me().then(function(m){SYNC.me=(m&&m.name)||'';render()}).catch(function(){});if(u.can)u.can('data.write').then(function(v){SYNC.canWrite=v}).catch(function(){})}).catch(function(){})
+ }).catch(function(){killSync();SYNC.state='unavailable';render()})}
+function famHtml(){var s=SYNC.state;
+ if(s==='on')return'<h2>Family sync is on</h2><p>Everyone with access to this page sees the same papers and items, usually within a few seconds.</p>'+(SYNC.me?'<p class="note">Signed in as '+esc(SYNC.me)+'.</p>':'')+(SYNC.canWrite===false?'<p class="note" style="color:var(--bad)">You have view-only access. Ask the owner for edit access so you can add papers.</p>':'')+'<div class="acts"><button class="btn g" data-a="synoff">Turn off on this phone</button><button class="btn g" data-a="close">Close</button></div>';
+ if(s==='connecting')return'<h2>Connecting…</h2><p>Reaching your family vault.</p><div class="acts"><button class="btn g" data-a="close">Close</button></div>';
+ return'<h2>Family sync</h2>'+(s==='unavailable'?'<p class="err" role="alert">Sync isn’t available here. Open Kagaz from its link in Claude while signed in.</p>':s==='error'?'<p class="err" role="alert">'+esc(SYNC.err)+'</p>':'')+'<p>Keep one shared set of papers and “where I kept it” notes for the whole family.</p><ol style="padding-left:20px;margin:0 0 8px"><li>Share this page from Claude with your family and give them edit access.</li><li>Each person opens the same link and turns on sync here.</li><li>The first person to turn it on uploads their papers. If a family vault already exists, your phone’s list is replaced by it.</li></ol><p class="note">Everyone with access can see every paper and photo, and so can the page owner. Share only with people you trust, and never with a public link.</p><div class="acts"><button class="btn" data-a="synon">Turn on family sync</button>'+(hasSamples()?'<button class="btn g" data-a="clean">Remove sample papers</button>':'')+'<button class="btn g" data-a="close">Close</button></div>'}
+function who(){return(PROF&&PROF.name)||SYNC.me||'Someone'}
+function addHist(d,a){d.hist=(d.hist||[]).slice();d.hist.unshift({t:Date.now(),w:who(),a:a});d.hist=d.hist.slice(0,12)}
+function histEdit(f,o){var c=[];if(f.exp!==o.exp)c.push('expiry set to '+fmt(f.exp));if((f.num||'')!==(o.num||''))c.push('number changed');if((f.loc||'')!==(o.loc||''))c.push('storage place changed');if(f.name!==o.name||f.member!==o.member||f.type!==o.type)c.push('details changed');if((f.img||'')!==(o.img||''))c.push('photo changed');if(c.length)addHist(f,'Edited: '+c.join(', '))}
+function histHtml(d){if(!d.hist||!d.hist.length)return'';return'<h3 style="margin-top:14px;font-size:16px">History</h3>'+d.hist.map(function(h){return'<div class="kv"><span>'+esc(h.a)+'</span><span style="text-align:right;flex:none">'+esc(h.w)+' · '+new Date(h.t).toLocaleDateString('en-IN',{day:'numeric',month:'short'})+'</span></div>'}).join('')}
+var ENC={on:false,salt:'',check:'',wk:''},FK=null,RAWFK=null,CURPIN='',SEALED=false,SEC={docs:['num','img','loc'],items:['spot','img']},PQ=Promise.resolve(),SAMP=null,SCAN=null,SCANNING=false;
+function b64(u){var s='',i;for(i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)}
+function unb64(s){var b=atob(s),u=new Uint8Array(b.length),i;for(i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function pbk(str,salt,it){var te=new TextEncoder();return crypto.subtle.importKey('raw',te.encode(str),'PBKDF2',false,['deriveBits']).then(function(k){return crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:te.encode(salt),iterations:it},k,256)}).then(function(b){return new Uint8Array(b)})}
+function aes(raw){return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt'])}
+function seal(key,obj){var iv=crypto.getRandomValues(new Uint8Array(12));return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,new TextEncoder().encode(JSON.stringify(obj))).then(function(ct){var o=new Uint8Array(12+ct.byteLength);o.set(iv);o.set(new Uint8Array(ct),12);return b64(o)})}
+function unseal(key,s){var u=unb64(s);return crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},key,u.slice(12)).then(function(b){return JSON.parse(new TextDecoder().decode(b))})}
+function canSeal(){return!ENC.on||!!FK}
+function sealObj(k,o){var f=SEC[k];if(!f||!ENC.on||!FK||o.locked)return Promise.resolve(o);var sec={},c=Object.assign({},o),has=false;delete c.enc;f.forEach(function(x){if(o[x]){sec[x]=o[x];has=true}delete c[x]});if(!has)return Promise.resolve(c);return seal(FK,sec).then(function(e){c.enc=e;return c})}
+function openObj(o){if(!o||!o.enc||!FK)return Promise.resolve(o);return unseal(FK,o.enc).then(function(sec){var c=Object.assign({},o);delete c.enc;return Object.assign(c,sec)}).catch(function(){var c=Object.assign({},o);c.locked=true;return c})}
+function openList(k,arr){return SEC[k]?Promise.all(arr.map(openObj)):Promise.resolve(arr)}
+function openAll(){if(!SEALED)return Promise.resolve();return Promise.all([openList('docs',S.docs),openList('items',S.items)]).then(function(r){S.docs=r[0];S.items=r[1];SEALED=false})}
+function persist(){PQ=PQ.then(function(){if(SEALED||!canSeal())return;var c=Object.assign({},S);return Promise.all([Promise.all(S.docs.map(function(o){return sealObj('docs',o)})),Promise.all(S.items.map(function(o){return sealObj('items',o)}))]).then(function(r){c.docs=r[0];c.items=r[1];localStorage.setItem(KEY,JSON.stringify(c))})}).catch(function(){toast('Couldn’t save on this phone. A photo may be too large.')})}
+function save(){syncPush();persist()}
+function localSave(){persist()}
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}if(!S||!S.docs)S=seed();if(!S.items)S.items=seedItems();try{var e2=JSON.parse(localStorage.getItem('kagaz.enc'));if(e2&&e2.on)ENC=e2}catch(e){}SEALED=!!ENC.on}
+function rewrap(pin){return pbk(pin,'pin:'+ENC.salt,150000).then(aes).then(function(k){return seal(k,{k:b64(RAWFK)})}).then(function(w){ENC.wk=w;try{localStorage.setItem('kagaz.enc',JSON.stringify(ENC))}catch(e){}})}
+function unlockVault(pin){if(!ENC.on||FK)return openAll();return pbk(pin,'pin:'+ENC.salt,150000).then(aes).then(function(k){return unseal(k,ENC.wk)}).then(function(o){RAWFK=unb64(o.k);return aes(RAWFK)}).then(function(k){FK=k;return openAll()})}
+function resumeSync(){try{if(localStorage.getItem('kagaz.sync')==='1'&&SYNC.state==='off')startSync()}catch(e){}}
+function press(v){if(!view.locked)return;if(Date.now()<until){pmsg='Too many tries. Please wait a few seconds.';pinbuf='';lockRender();return}
+ pmsg='';if(v==='⌫')pinbuf=pinbuf.slice(0,-1);else if(pinbuf.length<4)pinbuf+=v;lockRender();
+ if(pinbuf.length===4){var tried=pinbuf;hashPin(tried,PIN.s).then(function(h){if(h!==PIN.h){tries++;pinbuf='';if(tries>=5){until=Date.now()+30000;tries=0;pmsg='Too many tries. Wait 30 seconds.'}else pmsg='Wrong PIN. Try again.';lockRender();return}
+  CURPIN=tried;return unlockVault(tried).then(function(){view.locked=false;pinbuf='';tries=0;pmsg='';render();checkAlerts();resumeSync()})}).catch(function(){pinbuf='';pmsg='Couldn’t open the vault. Try again.';lockRender()})}}
+function snapAuth(){view.af=view.af||{};['a_name','a_phone','a_pin','a_conf','a_secret'].forEach(function(k){var e=document.getElementById(k);if(e)view.af[k]=e.value})}
+function authRender(){snapAuth();var f=view.af,m=view.auth,er='<p class="err" role="alert">'+esc(view.aerr||'')+'</p>',ns=ENC.on&&!FK;
+ function fld(id,l,a){return'<label for="'+id+'">'+l+'</label><input class="in" id="'+id+'" '+a+' value="'+esc(f[id]||'')+'">'}
+ var pa='type="password" inputmode="numeric" maxlength="4" autocomplete="off"',pins=fld('a_pin',m==='forgot'?'New 4-digit PIN':'Create a 4-digit PIN',pa)+fld('a_conf','Type the PIN again',pa),
+  ph=fld('a_phone','Mobile number','inputmode="tel" autocomplete="tel" placeholder="10-digit number"'),sec=ns?fld('a_secret','Family secret (your vault is encrypted)','type="password" autocomplete="off"'):'',bt='style="width:100%;margin-top:10px"';
+ document.getElementById('app').innerHTML='<div class="lock"><div class="lk" style="max-width:340px;text-align:left"><div class="biglogo">'+LOGO+'</div>'+(m==='forgot'?'<h1>Reset your PIN</h1><p style="color:var(--mute)">Enter the mobile number you signed up with, then choose a new PIN.</p>'+ph+pins+sec+er+'<button class="btn" '+bt+' data-a="areset">Save new PIN</button><button class="btn g" '+bt+' data-a="aback">Back</button>':'<h1>Welcome to Kagaz</h1><p style="color:var(--mute)">Create your profile and a PIN. You will need them each time you open your family’s papers.</p>'+fld('a_name','Your name','autocomplete="name"')+ph+pins+sec+'<label class="chk"><input type="checkbox" id="a_sample"'+(f.a_sample?' checked':'')+'> Add a few sample papers so I can look around first</label>'+er+'<button class="btn" '+bt+' data-a="acreate">Create my vault</button><p class="note">Your details stay on this device.</p>')+'</div></div>'}
+function authSubmit(mode){snapAuth();var f=view.af,ph=(f.a_phone||'').replace(/\D/g,'').slice(-10),p=f.a_pin||'',c=f.a_conf||'',ns=ENC.on&&!FK;
+ if(mode==='new'&&!(f.a_name||'').trim()){view.aerr='Please enter your name.';return authRender()}
+ if(!/^\d{10}$/.test(ph)){view.aerr='Enter a 10-digit mobile number.';return authRender()}
+ if(mode==='forgot'&&ph!==PROF.phone){view.aerr='That number doesn’t match this account.';return authRender()}
+ if(!/^\d{4}$/.test(p)){view.aerr='The PIN must be exactly 4 digits.';return authRender()}
+ if(p!==c){view.aerr='The two PINs don’t match.';return authRender()}
+ if(ns&&!f.a_secret){view.aerr='Enter the family secret to continue.';return authRender()}
+ var salt=String(Math.random()).slice(2);
+ var go=function(){return hashPin(p,salt).then(function(h){PIN={h:h,s:salt};if(mode==='new')PROF={name:f.a_name.trim(),phone:ph};try{localStorage.setItem('kagaz.pin',JSON.stringify(PIN));localStorage.setItem('kagaz.profile',JSON.stringify(PROF))}catch(e){}CURPIN=p;return(ENC.on&&FK?rewrap(p):Promise.resolve()).then(openAll).then(function(){if(mode==='new'){nameMe();if(f.a_sample)addSamples();save();view.modal={t:'tour',s:0}}view.auth='';view.af={};view.aerr='';view.locked=false;render();checkAlerts();resumeSync()})})};
+ if(!ns){go();return}
+ pbk(f.a_secret,ENC.salt,250000).then(function(raw){return aes(raw).then(function(key){return unseal(key,ENC.check).then(function(){FK=key;RAWFK=raw})})}).then(go).catch(function(){view.aerr='That family secret doesn’t match.';authRender()})}
+function qset(k,id,json){var key=k+id;chain[key]=(chain[key]||Promise.resolve()).then(function(){if(!DB||!canSeal())return;return sealObj(k,JSON.parse(json)).then(function(o){return DB.doc('kg_'+k+'/'+id).set(o)})}).catch(fail)}
+function plainJSON(arr,k){shadow[k]={};arr.forEach(function(o){shadow[k][o.id]=JSON.stringify(o)})}
+function needSecret(){return!FK&&KS.some(function(k){return(REM[k]||[]).some(function(o){return o.enc})})}
+function askSecret(){clearTimeout(SYNC.timer);view.modal={t:'secret',err:''};render()}
+function applySnap(k){return openList(k,REM[k]).then(function(a){plainJSON(a,k);S[k]=a;persist();render()})}
+function ensureMeta(){if(!ENC.on||!DB)return;DB.doc('kg_meta/vault').get().then(function(s){if(!s.exists)DB.doc('kg_meta/vault').set({v:1,salt:ENC.salt,check:ENC.check})}).catch(function(){})}
+function finishSync(){try{localStorage.setItem('kagaz.sync','1')}catch(e){}ensureMeta();render()}
+function settle(){if(needSecret()){askSecret();return}clearTimeout(SYNC.timer);SYNC.state='on';
+ var empty=KS.every(function(x){return REM[x].length===0}),L=SYNC.local;
+ if(empty){KS.forEach(function(x){shadow[x]={}});S.docs=L.docs.filter(function(x){return SAMPLE_D.indexOf(x.id)<0});S.items=L.items.filter(function(x){return SAMPLE_I.indexOf(x.id)<0});S.members=L.members;save();toast('Family vault created. Share the link with your family');finishSync();return}
+ Promise.all(KS.map(function(x){return openList(x,REM[x]).then(function(a){plainJSON(a,x);S[x]=a})})).then(function(){persist();toast('Joined your family vault');if(ENC.on){shadow.docs={};shadow.items={};syncPush()}finishSync()})}
+function onSnap(k,snap){if(snap.metadata.fromCache)return;REM[k]=snap.docs.map(function(d){return JSON.parse(JSON.stringify(d.data()))});
+ if(SYNC.state==='connecting'){SYNC.got[k]=true;if(KS.every(function(x){return SYNC.got[x]}))settle();return}
+ if(needSecret()){askSecret();return}applySnap(k)}
+function secretSubmit(){var s=val('s_sec');if(!s||!DB)return;
+ DB.doc('kg_meta/vault').get().then(function(m){if(!m.exists)throw new Error('nometa');var d=m.data();return pbk(s,d.salt,250000).then(function(raw){return aes(raw).then(function(key){return unseal(key,d.check).then(function(){return{d:d,raw:raw,key:key}})})})}).then(function(r){FK=r.key;RAWFK=r.raw;ENC={on:true,salt:r.d.salt,check:r.d.check,wk:''};return rewrap(CURPIN)}).then(function(){view.modal=null;if(SYNC.state==='connecting')settle();else{KS.forEach(applySnap);render()}}).catch(function(){view.modal={t:'secret',err:'That family secret doesn’t open this vault.'};render()})}
+function encOn(){var a=val('e_sec'),b=val('e_conf');if(a.length<8){view.encErr='Use at least 8 characters.';return render()}if(a!==b){view.encErr='The two secrets don’t match.';return render()}
+ var salt=b64(crypto.getRandomValues(new Uint8Array(16)));
+ pbk(a,salt,250000).then(function(raw){return aes(raw).then(function(key){return seal(key,{ok:'kagaz'}).then(function(chk){FK=key;RAWFK=raw;ENC={on:true,salt:salt,check:chk,wk:''};return rewrap(CURPIN)})})}).then(function(){view.encErr='';view.modal=null;persist();if(SYNC.state==='on'&&DB){shadow.docs={};shadow.items={};DB.doc('kg_meta/vault').set({v:1,salt:ENC.salt,check:ENC.check}).catch(fail);syncPush()}toast('Encryption is on')}).catch(function(){FK=null;RAWFK=null;ENC={on:false,salt:'',check:'',wk:''};view.encErr='Couldn’t turn on encryption here.';render()})}
+function encOff(){ENC={on:false,salt:'',check:'',wk:''};FK=null;RAWFK=null;try{localStorage.removeItem('kagaz.enc')}catch(e){}persist();if(SYNC.state==='on'&&DB){shadow.docs={};shadow.items={};syncPush();DB.doc('kg_meta/vault').delete().catch(function(){})}view.modal=null;toast('Encryption is off')}
+function encHtml(){if(ENC.on)return'<h2>Encryption is on</h2><p>Photos, ID numbers and storage places are scrambled (AES-256) before they are saved on this phone or shared with your family. The page owner can’t read them without your family secret.</p><p class="note">Paper names, expiry dates, people’s names and room names stay readable so reminders and lists can work. If everyone forgets the family secret, the scrambled details can’t be recovered.</p><div class="acts">'+(view.confirmDel?'<button class="btn d" data-a="encoff">Tap again to turn off</button>':'<button class="btn g" data-a="encoff">Turn off encryption</button>')+'<button class="btn g" data-a="close">Close</button></div>';
+ return'<h2>Encrypt my vault</h2><p>Choose a family secret. Everyone in your family uses the same one. Photos, ID numbers and storage places are then scrambled before they are saved or shared, so even the page owner can’t read them.</p><label for="e_sec">Family secret (8+ characters)</label><input class="in" id="e_sec" type="password" autocomplete="off"><label for="e_conf">Type it again</label><input class="in" id="e_conf" type="password" autocomplete="off"><p class="err" role="alert">'+esc(view.encErr||'')+'</p><p class="note">Write the secret down somewhere safe. Without it, encrypted details can’t be recovered. A 4-digit PIN alone is too short to protect against a determined attacker, so the family secret is what really protects your data.</p><div class="acts"><button class="btn" data-a="encon">Turn on encryption</button><button class="btn g" data-a="close">Cancel</button></div>'}
+function secretHtml(m){return'<h2>Enter the family secret</h2><p>This vault is encrypted. Type the family secret to open it on this phone.</p><input class="in" id="s_sec" type="password" autocomplete="off" aria-label="Family secret"><p class="err" role="alert">'+esc(m.err||'')+'</p><div class="acts"><button class="btn" data-a="secok">Open vault</button><button class="btn g" data-a="seccancel">Cancel</button></div>'}
+function bigBlob(file){SCAN=null;var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(function(b){SCAN=b},'image/jpeg',.85)};im.src=r.result};r.readAsDataURL(file)}
+function dataBlob(u){return new Blob([unb64(u.split(',')[1])],{type:'image/jpeg'})}
+function startScanCap(){if(!(window.claude&&window.claude.use))return;window.claude.use('sample').then(function(s){if(!s)return;return s.limits().then(function(l){if(l&&l.images){SAMP=s;render()}})}).catch(function(){})}
+function scanHtml(f){if(!SAMP||!f.img)return'';return'<div class="acts" style="margin-top:8px"><button class="btn g" data-a="scan"'+(SCANNING?' disabled':'')+'>'+(SCANNING?'Reading…':'✨ Read details from photo')+'</button></div><p class="note">Sends this photo to Claude to fill in the type, number and expiry. Please check the result before saving.'+(view.scanOk===f?' <b style="color:var(--ok)">Details filled in.</b>':'')+(view.scanErr?' <span style="color:var(--bad)">'+esc(view.scanErr)+'</span>':'')+'</p>'}
+function scanDo(){if(!SAMP||SCANNING||!view.modal||view.modal.t!=='add')return;snapForm();var f=view.modal.f;if(!f.img)return;var blob=SCAN||dataBlob(f.img);SCANNING=true;view.scanErr='';view.scanOk=null;render();
+ SAMP.json('Read this photo of an Indian ID or household paper (Aadhaar, PAN, passport, driving licence, voter ID, insurance policy, vehicle RC, PUC certificate, LIC policy, FD, certificate or similar). Reply with JSON only, in this shape: {"type":"aadhaar|pan|passport|dl|voter|insurance|vins|puc|rc|lic|fd|school|property|other","name":"a short title such as Activa insurance or Passport","holder":"the person name on it or empty","number":"the main ID, policy or document number exactly as printed, or empty","expiry":"the expiry, valid-until or renewal-due date as YYYY-MM-DD, or empty if none is printed"}. Use an empty string whenever you are unsure. Never guess.',{images:[blob],cache:false}).then(function(r){
+  r=r||{};if(TYPES[r.type])f.type=r.type;f.name=(r.name&&String(r.name).trim())?String(r.name).trim().slice(0,60):TYPES[f.type][0];
+  var n=String(r.number||'').trim();if(n){if(f.type==='aadhaar'){var dg=n.replace(/\D/g,'');if(dg.length>=12)n='XXXX XXXX '+dg.slice(-4)}f.num=n.slice(0,40)}
+  if(/^\d{4}-\d{2}-\d{2}$/.test(r.expiry||''))f.exp=r.expiry;
+  var h=String(r.holder||'').toLowerCase();if(h)S.members.forEach(function(m){var nm=m.name.toLowerCase();if(nm.length>2&&h.indexOf(nm)>-1)f.member=m.id});view.scanOk=f}).catch(function(e){view.scanErr=(e&&e.code==='not_granted')?'Permission to read photos was declined.':'Couldn’t read this photo. Try a clearer one or type the details.'}).then(function(){SCANNING=false;render()})}
+function tabsHtml(){return'<div class="tabs"><button aria-pressed="'+(view.tab==='papers')+'" data-a="tab" data-v="papers">📄 Papers</button><button aria-pressed="'+(view.tab==='where')+'" data-a="tab" data-v="where">📍 Kahan Rakha</button><button aria-pressed="'+(view.tab==='plan')+'" data-a="tab" data-v="plan">📅 Checkup</button></div>'}
+function docRow(d){var s=status(d),t=TYPES[d.type];return'<button class="doc" data-a="open" data-v="'+d.id+'"><span class="ic">'+t[1]+'</span><span class="m"><h3>'+esc(d.name)+'</h3><p>'+esc(mname(d.member))+' · '+(d.exp?'Expires '+fmt(d.exp):'No expiry')+'</p></span><span class="stamp '+s.c+'">'+esc(s.a)+'<i>'+esc(s.b)+'</i></span></button>'}
+function memChips(){return'<button class="chip" aria-pressed="'+(view.member==='all')+'" data-a="mem" data-v="all">Everyone</button>'+S.members.map(function(m){return'<button class="chip" aria-pressed="'+(view.member===m.id)+'" data-a="mem" data-v="'+m.id+'">'+esc(m.name)+'</button>'}).join('')}
+function planGroups(){var scope=S.docs.filter(function(d){return d.exp&&(view.member==='all'||d.member===view.member)}).sort(function(a,b){return a.exp<b.exp?-1:1}),end=new Date();end.setFullYear(end.getFullYear()+1);var ei=iso(end),g=[],cur=null;scope.forEach(function(d){if(d.exp>ei)return;var key=days(d)<0?'Already expired':new Date(d.exp+'T00:00:00').toLocaleDateString('en-IN',{month:'long',year:'numeric'});if(!cur||cur.k!==key){cur={k:key,l:[]};g.push(cur)}cur.l.push(d)});return g}
+function checkupView(){var g=planGroups(),n=0;g.forEach(function(x){n+=x.l.length});
+ var h='<div class="chips">'+memChips()+'</div><p style="margin:0 0 12px"><b>'+n+'</b> '+(n===1?'paper needs':'papers need')+' renewal in the next 12 months.</p>';
+ if(!g.length)h+='<div class="empty">Nothing expires in the next 12 months.</div>';
+ g.forEach(function(x){h+='<h3 style="margin:16px 0 8px;font-size:18px">'+esc(x.k)+' <span style="color:var(--mute);font-weight:400;font-size:14px">('+x.l.length+')</span></h3><div class="list">'+x.l.map(docRow).join('')+'</div>'});
+ if(g.length)h+='<div class="acts"><button class="btn g" data-a="shareplan">Share this plan</button></div>';return h}
+function sharePlan(){var t='Kagaz renewal plan';planGroups().forEach(function(x){t+='\n\n'+x.k+':';x.l.forEach(function(d){t+='\n- '+d.name+' ('+mname(d.member)+'): '+fmt(d.exp)})});if(navigator.share)navigator.share({title:'Renewal plan',text:t}).catch(function(){});else{try{navigator.clipboard.writeText(t).then(function(){toast('Plan copied')},function(){toast('Could not copy')})}catch(x){toast('Could not copy')}}}
+SEC.docs.push('more');view.grp='all';
+function sealObj(k,o){var f=SEC[k];if(!f||!ENC.on||!FK||o.locked)return Promise.resolve(o);var sec={},c=Object.assign({},o),has=false;delete c.enc;f.forEach(function(x){var v=o[x];if(v&&(!Array.isArray(v)||v.length)){sec[x]=v;has=true}delete c[x]});if(!has)return Promise.resolve(c);return seal(FK,sec).then(function(e){c.enc=e;return c})}
+function pagesOf(d){return[d.img].concat(d.more||[]).filter(Boolean)}
+function pagesHtml(f){var p=pagesOf(f);return'<label for="f_img">Photos or scans ('+p.length+' of 3)</label>'+(p.length?'<div class="pages">'+p.map(function(u,i){return'<span class="pg"><img src="'+u+'" alt="Page '+(i+1)+'"><button data-a="rmpage" data-v="'+i+'" aria-label="Remove page '+(i+1)+'">×</button></span>'}).join('')+'</div>':'')+(p.length<3?'<input class="in" type="file" id="f_img" accept="image/*">'+(p.length?'<p class="note" style="margin-top:4px">Add the back of a card or another page.</p>':''):'')}
+function pagesView(d){return pagesOf(d).map(function(u,i){return'<img class="img" alt="'+esc(d.name)+' page '+(i+1)+'" src="'+u+'">'}).join('')}
+function snapForm(){var f=view.modal.f;f.type=val('f_type');f.name=val('f_name');f.member=val('f_mem');f.exp=val('f_exp');f.num=val('f_num');f.loc=val('f_loc');f.grp=val('f_grp').trim()}
+function histEdit(f,o){var c=[];if(f.exp!==o.exp)c.push('expiry set to '+fmt(f.exp));if((f.num||'')!==(o.num||''))c.push('number changed');if((f.loc||'')!==(o.loc||''))c.push('storage place changed');if((f.grp||'')!==(o.grp||''))c.push('group changed');if(f.name!==o.name||f.member!==o.member||f.type!==o.type)c.push('details changed');if((f.img||'')!==(o.img||'')||(f.more||[]).length!==(o.more||[]).length)c.push('photos changed');if(c.length)addHist(f,'Edited: '+c.join(', '))}
+function itemHist(f,o){if(f.room!==o.room||(f.spot||'')!==(o.spot||''))addHist(f,'Moved to '+f.room+' › '+(f.spot||'no details'));else if((f.img||'')!==(o.img||''))addHist(f,'Photo changed');f.seen={t:Date.now(),w:who()}}
+function groupList(){var s={};S.docs.forEach(function(d){if(d.grp)s[d.grp]=1});return Object.keys(s).sort()}
+function groupChips(){var g=groupList();if(view.grp!=='all'&&g.indexOf(view.grp)<0)view.grp='all';if(!g.length)return'';
+ var h='<div class="chips"><button class="chip" aria-pressed="'+(view.grp==='all')+'" data-a="grp" data-v="all">All papers</button>'+g.map(function(x){return'<button class="chip" aria-pressed="'+(view.grp===x)+'" data-a="grp" data-v="'+esc(x)+'">📎 '+esc(x)+'</button>'}).join('')+'</div>';
+ if(view.grp!=='all'){var ds=S.docs.filter(function(d){return d.grp===view.grp}),bad=ds.filter(function(d){return status(d).k==='bad'}).length,wr=ds.filter(function(d){return status(d).k==='warn'}).length;h+='<div class="alerts soft"><span><b>'+esc(view.grp)+'</b> · '+ds.length+(ds.length===1?' paper · ':' papers · ')+(bad?bad+' expired':wr?wr+' due soon':'all good')+'</span><button class="btn g" data-a="addg" data-v="'+esc(view.grp)+'">+ Add</button></div>'}
+ return h}
+function docRow(d){var s=status(d),t=TYPES[d.type];return'<button class="doc" data-a="open" data-v="'+d.id+'"><span class="ic">'+t[1]+'</span><span class="m"><h3>'+esc(d.name)+'</h3><p>'+esc(mname(d.member))+(d.grp?' · 📎 '+esc(d.grp):'')+' · '+(d.exp?'Expires '+fmt(d.exp):'No expiry')+'</p></span><span class="stamp '+s.c+'">'+esc(s.a)+'<i>'+esc(s.b)+'</i></span></button>'}
+function openWith(key,o){if(!o||!o.enc||!key)return Promise.resolve(o);return unseal(key,o.enc).then(function(s){var c=Object.assign({},o);delete c.enc;return Object.assign(c,s)}).catch(function(){var c=Object.assign({},o);c.locked=true;return c})}
+function bkMake(){return Promise.all([Promise.all(S.docs.map(function(o){return sealObj('docs',o)})),Promise.all(S.items.map(function(o){return sealObj('items',o)}))]).then(function(r){return JSON.stringify({app:'kagaz',v:1,at:new Date().toISOString(),enc:ENC.on?{salt:ENC.salt,check:ENC.check}:null,docs:r[0],items:r[1],members:S.members})})}
+function bkSave(){bkMake().then(function(txt){if(!(window.claude&&window.claude.use))throw{code:'unavailable'};return window.claude.use('downloads').then(function(dl){if(!dl)throw{code:'unavailable'};return dl.save({filename:'kagaz-backup-'+iso(today())+'.json',data:txt})})}).then(function(r){toast(r&&r.status&&r.status!=='saved'?'Backup was not saved':'Backup saved')}).catch(function(e){toast('Saving a file isn’t available here. Try Kagaz in a browser.')})}
+function bkRead(file){var r=new FileReader();r.onload=function(){try{var b=JSON.parse(r.result);if(b.app!=='kagaz'||!Array.isArray(b.docs)||!Array.isArray(b.items))throw 0;view.restore={b:b,err:''}}catch(e){view.restore={err:'That file isn’t a Kagaz backup.'}}view.modal={t:'bk'};render()};r.readAsText(file)}
+function bkKey(b,secret){if(!b.enc)return Promise.resolve(null);if(FK&&ENC.on&&ENC.salt===b.enc.salt)return Promise.resolve(FK);if(!secret)return Promise.reject('secret');return pbk(secret,b.enc.salt,250000).then(aes).then(function(k){return unseal(k,b.enc.check).then(function(){return k})})}
+function bkApply(mode){var rs=view.restore;if(!rs||!rs.b)return;var b=rs.b;bkKey(b,val('b_sec')).then(function(key){return Promise.all([Promise.all(b.docs.map(function(o){return openWith(key,o)})),Promise.all(b.items.map(function(o){return openWith(key,o)}))])}).then(function(r){
+ var docs=r[0].filter(function(o){return o&&o.id}),items=r[1].filter(function(o){return o&&o.id}),mem=(b.members||[]).filter(function(o){return o&&o.id});
+ if(mode==='replace'){S.docs=docs;S.items=items;if(mem.length)S.members=mem}else{[['docs',docs],['items',items],['members',mem]].forEach(function(p){var have={};S[p[0]].forEach(function(x){have[x.id]=1});p[1].forEach(function(x){if(!have[x.id])S[p[0]].push(x)})})}
+ view.restore=null;view.modal=null;view.confirmDel=false;save();toast('Restored '+docs.length+' papers and '+items.length+' items')}).catch(function(e){view.restore.err=e==='secret'?'Enter the family secret this backup was made with.':'That family secret doesn’t open this backup.';render()})}
+function bkHtml(){var rs=view.restore,h='<h2>Backup and restore</h2>';
+ if(!rs||!rs.b){h+='<p>Save a copy of all your papers, items and family members to a file, in case a phone is lost.</p>'+(ENC.on?'<p class="note">Your backup keeps photos and numbers scrambled with the family secret.</p>':'<p class="note" style="color:var(--bad)">This backup will contain your papers in readable form. Turn on encryption first to keep the file scrambled.</p>')+'<div class="acts"><button class="btn" data-a="bksave">Save backup file</button></div><label for="bk_file">Restore from a backup file</label><input class="in" type="file" id="bk_file" accept=".json,application/json">'+(rs&&rs.err?'<p class="err" role="alert">'+esc(rs.err)+'</p>':'')+'<div class="acts"><button class="btn g" data-a="close">Close</button></div>';return h}
+ var b=rs.b;h+='<p>Backup made on <b>'+esc(fmt(String(b.at||'').slice(0,10)))+'</b>: '+b.docs.length+' papers, '+b.items.length+' items.</p>';
+ if(b.enc&&!(FK&&ENC.on&&ENC.salt===b.enc.salt))h+='<label for="b_sec">Family secret for this backup</label><input class="in" id="b_sec" type="password" autocomplete="off">';
+ return h+'<p class="err" role="alert">'+esc(rs.err||'')+'</p><div class="acts"><button class="btn" data-a="bkmerge">Add what’s missing</button>'+(view.confirmDel?'<button class="btn d" data-a="bkrep">Tap again to replace all</button>':'<button class="btn g" data-a="bkrep">Replace everything</button>')+'<button class="btn g" data-a="bkcancel">Back</button></div><p class="note">“Add what’s missing” keeps everything you have. “Replace everything” swaps your list for the backup'+(SYNC.state==='on'?' and updates the family vault too':'')+'.</p>'}
+var LOGO='<svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#f2a33b"/></linearGradient></defs><path d="M24 3.5 42 10v13.5c0 10.2-7.3 18.3-18 21.5C13.3 41.8 6 33.7 6 23.5V10z" fill="url(#lg)"/><rect x="15.5" y="14" width="17" height="21" rx="2.6" fill="#fff"/><path d="M19.5 20.5h9M19.5 25h9M19.5 29.5h5" stroke="#0f5c55" stroke-width="2" stroke-linecap="round"/><circle cx="32.5" cy="32.5" r="7" fill="#0f5c55" stroke="#fff" stroke-width="1.6"/><path d="m29.3 32.6 2.2 2.2 4.3-4.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function fmtPhone(p){p=String(p||'');return p.length===10?'+91 '+p.slice(0,5)+' '+p.slice(5):p}
+function meHtml(){var n=(PROF&&PROF.name)||'You';return'<div class="av">'+esc(n.trim().charAt(0).toUpperCase()||'K')+'</div><h2 style="text-align:center">'+esc(n)+'</h2><div class="idbox"><small>Your login ID (mobile number)</small><b>'+esc(fmtPhone(PROF&&PROF.phone))+'</b></div><div class="kv"><span>PIN lock</span><span>On</span></div><div class="kv"><span>Encryption</span><span>'+(ENC.on?'On':'Off')+'</span></div><div class="kv"><span>Family sync</span><span>'+(SYNC.state==='on'?'On':'Off')+'</span></div>'+(SYNC.me?'<div class="kv"><span>Claude account</span><span>'+esc(SYNC.me)+'</span></div>':'')+'<div class="kv"><span>Papers · items · people</span><span>'+S.docs.length+' · '+S.items.length+' · '+S.members.length+'</span></div><p class="note">You use this mobile number to reset your PIN. It stays on this device.</p><div class="acts"><button class="btn" data-a="lock">Lock now</button><button class="btn g" data-a="close">Close</button></div>'}
+function docRow(d){var s=status(d),t=TYPES[d.type];return'<button class="doc s-'+s.k+'" data-a="open" data-v="'+d.id+'"><span class="ic">'+t[1]+'</span><span class="m"><h3>'+esc(d.name)+'</h3><p>'+esc(mname(d.member))+(d.grp?' · 📎 '+esc(d.grp):'')+' · '+(d.exp?'Expires '+fmt(d.exp):'No expiry')+'</p></span><span class="stamp '+s.c+'">'+esc(s.a)+'<i>'+esc(s.b)+'</i></span></button>'}
+function snapItem(){var f=view.modal.f,r=val('i_room'),o=val('i_other').trim();f.name=val('i_name');f.room=(r==='Other'&&o)?o:r;f.spot=val('i_spot');f.by=val('i_by')}
+function roomList(){var base=Object.keys(ROOMS).filter(function(r){return r!=='Other'}),extra={};S.items.forEach(function(i){if(i.room&&!ROOMS[i.room])extra[i.room]=1});return base.concat(Object.keys(extra).sort(),['Other'])}
+SEC.docs.push('txt');
+var SIMPLE=false,TYPE_LEAD={puc:15,vins:30,insurance:30,passport:90,dl:60,lic:30,fd:30},VALID={puc:6,vins:12,insurance:12,passport:120,lic:12,rc:180},AAD=/\b(\d{4})\s?(\d{4})\s?(\d{4})\b/g;
+var CHECK={dl:['Keep your old licence and its number handy','Address proof and ID (Aadhaar works for most)','Recent passport-size photos','Medical certificate if it applies to your age','Apply and pay the fee on the Parivahan website','Book the RTO slot and carry printouts'],passport:['Old passport and copies of its first and last pages','Aadhaar or other address proof','Book a slot and fill the form on Passport Seva','Pay the fee online','Visit the Passport Seva Kendra with your originals'],vins:['Find the old policy number and the RC','Check the PUC certificate is valid','Compare quotes or renew with your insurer','Pay online and download the new policy','Save the new policy in Kagaz'],puc:['Take the vehicle and RC to a PUC centre','Pay the small fee and collect the certificate','Keep it in the vehicle and save a photo in Kagaz'],insurance:['Read the renewal notice','Update family or medical details if they changed','Pay the premium before the grace period ends','Download the new policy or health card'],lic:['Keep the premium receipt','Pay the premium online or at a branch','Ask about lapse and revival if you are late'],fd:['Decide: renew, reinvest or withdraw','Check the nominee and bank details','Visit the bank or renew in net banking'],def:['Find the old paper and its number','Collect ID and address proof','Apply or pay online or at the office','Save the new copy in Kagaz']};
+function winOf(d){return+d.lead||TYPE_LEAD[d.type]||60}
+function status(d){var n=days(d);if(n===null)return{c:'none',a:'No expiry',b:'lifetime',k:'ok'};if(n<0)return{c:'bad',a:'EXPIRED',b:-n+' d ago',k:'bad'};if(n<=winOf(d))return{c:'warn',a:n+' days',b:'left',k:'warn'};return{c:'ok',a:n>=365?(n/365).toFixed(1)+' yrs':n+' days',b:'left',k:'ok'}}
+function dueBucket(n,d){var w=winOf(d);if(n<0)return'x';if(n<=Math.min(7,w))return'7';if(n<=Math.min(30,w))return'30';if(n<=w)return'w';return null}
+function alertsHtml(){var due=S.docs.filter(function(d){var n=days(d);return n!==null&&n<=winOf(d)}).sort(function(a,b){return days(a)-days(b)}).slice(0,4),np='Notification' in window?Notification.permission:'unsupported',h='';
+ if(due.length)h+='<div class="alerts"><h2>Needs your attention</h2>'+due.map(function(d){var n=days(d);return'<div class="arow"><span><b>'+TYPES[d.type][1]+' '+esc(d.name)+'</b><br><small>'+esc(mname(d.member))+' · '+(n<0?'expired '+(-n)+' days ago':n===0?'expires today':'expires in '+n+' days')+(d.handler?' · '+esc(d.handler)+' is handling it':'')+'</small></span><span style="display:flex;gap:6px;flex:none">'+(d.handler?'':'<button class="btn g" data-a="claim" data-v="'+d.id+'">I’ll handle it</button>')+'<button class="btn" data-a="renew" data-v="'+d.id+'">Renew</button></span></div>'}).join('')+'</div>';
+ if(np==='default')h+='<div class="alerts soft"><span>Get a phone alert before papers expire.</span><button class="btn g" data-a="notif">Turn on alerts</button></div>';return h}
+function checkAlerts(){if(!S||view.locked||view.auth)return;if(!('Notification' in window)||Notification.permission!=='granted')return;S.notified=S.notified||{};var ch=false;
+ S.docs.forEach(function(d){var n=days(d);if(n===null)return;var b=dueBucket(n,d);if(!b)return;var k=d.id+':'+b+':'+d.exp;if(S.notified[k])return;S.notified[k]=1;ch=true;try{new Notification('Kagaz: '+d.name,{body:(n<0?'Expired '+(-n)+' days ago':n===0?'Expires today':'Expires in '+n+' days')+' ('+fmt(d.exp)+'). Open Kagaz to renew.'})}catch(e){}});if(ch)save()}
+function addMonths(s,m){var d=new Date(s+'T00:00:00');d.setMonth(d.getMonth()+m);return iso(d)}
+function ruleHtml(f){var vm=VALID[f.type],h='<label for="f_lead">Remind me before expiry</label><select class="in" id="f_lead"><option value="">Automatic ('+(TYPE_LEAD[f.type]||60)+' days for this paper)</option>'+[7,15,30,45,60,90,120].map(function(n){return'<option value="'+n+'"'+(+f.lead===n?' selected':'')+'>'+n+' days before</option>'}).join('')+'</select>';
+ if(vm)h+='<label for="f_iss">Issued on (works out the expiry)</label><input class="in" type="date" id="f_iss" value="'+esc(f.iss||'')+'"><p class="note">'+esc(TYPES[f.type][0])+' is usually valid for '+(vm%12===0?(vm/12)+(vm===12?' year':' years'):vm+' months')+'. Pick the issue date and the expiry is filled in.</p>';return h}
+function snapForm(){var f=view.modal.f;f.type=val('f_type');f.name=val('f_name');f.member=val('f_mem');f.exp=val('f_exp');f.num=val('f_num');f.loc=val('f_loc');f.grp=val('f_grp').trim();f.lead=+val('f_lead')||0;if(document.getElementById('f_iss'))f.iss=val('f_iss')}
+function checklistHtml(d){if(!d.exp)return'';var L=CHECK[d.type]||CHECK.def,c=d.chk||[];return'<h3 style="margin-top:14px;font-size:16px">Renewal checklist</h3>'+L.map(function(t,i){var on=c.indexOf(i)>-1;return'<button class="ck'+(on?' done':'')+'" data-a="tick" data-v="'+d.id+'|'+i+'">'+(on?'☑':'☐')+' '+esc(t)+'</button>'}).join('')+'<p class="note">Rules differ by state and office, so confirm on the official website.</p>'}
+function viewsHtml(d){if(!d.views||!d.views.length)return'';return'<h3 style="margin-top:14px;font-size:16px">Recently opened</h3>'+d.views.slice(0,5).map(function(v){var t=new Date(v.t);return'<div class="kv"><span>'+esc(v.w)+'</span><span>'+t.toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' · '+t.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+'</span></div>'}).join('')}
+function logView(id){var d=S.docs.filter(function(x){return x.id===id})[0];if(!d)return;var w=who(),l=(d.views||[])[0];if(l&&l.w===w&&Date.now()-l.t<600000)return;d.views=[{t:Date.now(),w:w}].concat(d.views||[]).slice(0,10);save()}
+function icsEsc(s){var B=String.fromCharCode(92);return String(s||'').split(B).join(B+B).split(';').join(B+';').split(',').join(B+',').split(String.fromCharCode(10)).join(B+'n')}
+function icsMake(){var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Kagaz//Renewals//EN'],st=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z',n=0;
+ S.docs.forEach(function(d){if(!d.exp)return;n++;var e=new Date(d.exp+'T00:00:00');e.setDate(e.getDate()+1);L.push('BEGIN:VEVENT','UID:'+d.id+'@kagaz','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+d.exp.split('-').join(''),'DTEND;VALUE=DATE:'+iso(e).split('-').join(''),'SUMMARY:'+icsEsc('Renew: '+d.name+' ('+mname(d.member)+')'),'DESCRIPTION:'+icsEsc(TYPES[d.type][0]+' expires '+fmt(d.exp)+'. Open Kagaz to renew.'));
+  [winOf(d),7,1].filter(function(x,i,a){return a.indexOf(x)===i}).forEach(function(k){L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc('Renew '+d.name+' in '+k+' days'),'TRIGGER:-P'+k+'D','END:VALARM')});L.push('END:VEVENT')});
+ L.push('END:VCALENDAR');return n?L.join(String.fromCharCode(13,10)):''}
+function icsSave(){var t=icsMake();if(!t){toast('Add a paper with an expiry date first');return}if(!(window.claude&&window.claude.use)){toast('Saving a file isn’t available here');return}window.claude.use('downloads').then(function(dl){if(!dl)throw 0;return dl.save({filename:'kagaz-reminders.ics',data:t})}).then(function(){toast('Open the file to add the reminders to your calendar')}).catch(function(){toast('Saving a file isn’t available here. Try Kagaz in a browser.')})}
+function weekKey(s){var d=new Date(s+'T00:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d)}
+function clashes(){var w={},end=new Date();end.setFullYear(end.getFullYear()+1);S.docs.forEach(function(d){if(d.exp&&d.exp<=iso(end)&&days(d)>=0){var k=weekKey(d.exp);(w[k]=w[k]||[]).push(d)}});return Object.keys(w).sort().filter(function(k){return w[k].length>1}).map(function(k){return{k:k,l:w[k]}})}
+function checkupView(){var g=planGroups(),n=0,cl=clashes();g.forEach(function(x){n+=x.l.length});
+ var h='<div class="chips">'+memChips()+'</div><p style="margin:0 0 12px"><b>'+n+'</b> '+(n===1?'paper needs':'papers need')+' renewal in the next 12 months.</p>';
+ if(cl.length)h+='<div class="alerts soft" style="display:block"><b>Heads up</b><br>'+cl.map(function(c){return esc(c.l.map(function(d){return d.name}).join(' and '))+' renew in the week of '+fmt(c.k)}).join('<br>')+'</div>';
+ if(!g.length)h+='<div class="empty">Nothing expires in the next 12 months.</div>';
+ g.forEach(function(x){h+='<h3 style="margin:16px 0 8px;font-size:18px">'+esc(x.k)+' <span style="color:var(--mute);font-weight:400;font-size:14px">('+x.l.length+')</span></h3><div class="list">'+x.l.map(docRow).join('')+'</div>'});
+ if(g.length)h+='<div class="acts"><button class="btn" data-a="ics">📅 Add reminders to my phone calendar</button><button class="btn g" data-a="shareplan">Share this plan</button></div><p class="note">Your calendar app will remind you even when Kagaz is closed.</p>';return h}
+function docRow(d){var s=status(d),t=TYPES[d.type],ft=view.q&&d.txt&&d.txt.toLowerCase().indexOf(view.q.toLowerCase())>-1&&(d.name+d.num).toLowerCase().indexOf(view.q.toLowerCase())<0;return'<button class="doc s-'+s.k+'" data-a="open" data-v="'+d.id+'"><span class="ic">'+t[1]+'</span><span class="m"><h3>'+esc(d.name)+'</h3><p>'+esc(mname(d.member))+(d.grp?' · 📎 '+esc(d.grp):'')+' · '+(d.exp?'Expires '+fmt(d.exp):'No expiry')+(ft?' · 🔎 found in photo':'')+'</p></span><span class="stamp '+s.c+'">'+esc(s.a)+'<i>'+esc(s.b)+'</i></span></button>'}
+function seed(){return{members:[{id:'m1',name:'Me'}],docs:[],items:[]}}
+function seedItems(){return[]}
+function sampleDocs(){return[{id:'d1',type:'aadhaar',name:'Aadhaar',member:'m1',num:'XXXX XXXX 4821',exp:'',img:''},{id:'d2',type:'passport',name:'Passport',member:'m1',num:'Z1234567',exp:plus(48),img:'',loc:'Blue box, top shelf of the bedroom almirari'},{id:'d3',type:'vins',name:'Activa insurance',member:'m2',num:'POL-77120934',exp:plus(-6),img:''},{id:'d4',type:'insurance',name:'Family health cover',member:'m3',num:'HDF-9982110',exp:plus(210),img:''},{id:'d5',type:'puc',name:'PUC – GJ-01 car',member:'m2',num:'',exp:plus(19),img:''},{id:'d6',type:'dl',name:'Driving licence',member:'m2',num:'GJ01 2019 0045521',exp:plus(900),img:''}]}
+function sampleItems(){return[{id:'i1',name:'Spare house key',room:'Hall',spot:'Hook behind the main door',by:'m2',img:'',date:plus(-40)},{id:'i2',name:'Diwali decorations',room:'Store room',spot:'Red trunk on top of the loft',by:'m3',img:'',date:plus(-300)},{id:'i3',name:'Nani’s gold box',room:'Bedroom',spot:'Locker inside Papa’s almirari, bottom shelf',by:'m3',img:'',date:plus(-90)},{id:'i4',name:'Guest bedding',room:'Store room',spot:'Box under the guest bed',by:'m3',img:'',date:plus(-120)}]}
+function nameMe(){if(PROF&&S.members.length===1&&S.members[0].id==='m1'&&S.members[0].name==='Me')S.members[0].name=PROF.name}
+function addSamples(){[{id:'m2',name:'Papa'},{id:'m3',name:'Mummy'}].forEach(function(m){if(!S.members.some(function(x){return x.id===m.id}))S.members.push(m)});var hd={},hi={};S.docs.forEach(function(x){hd[x.id]=1});S.items.forEach(function(x){hi[x.id]=1});sampleDocs().forEach(function(d){if(!hd[d.id])S.docs.push(d)});sampleItems().forEach(function(d){if(!hi[d.id])S.items.push(d)})}
+function snapAuth(){view.af=view.af||{};['a_name','a_phone','a_pin','a_conf','a_secret'].forEach(function(k){var e=document.getElementById(k);if(e)view.af[k]=e.value});var c=document.getElementById('a_sample');if(c)view.af.a_sample=!!c.checked}
+function applySimple(){try{document.documentElement.classList.toggle('simple',SIMPLE)}catch(e){}}
+function tourHtml(m){var T=[['📄','Add your first paper','Tap “+ Add paper”, attach a photo and tap “✨ Read details from photo”. Kagaz fills in the type, number and expiry. Check it, then save.'],['⏰','Never miss a renewal','Papers turn amber when a renewal is near and red once expired. Open the Checkup tab to see the next 12 months and add reminders to your phone calendar.'],['👪','Keep the family together','Use 👪 to share one vault with your family, 📍 Kahan Rakha to remember where things are kept, and 🚨 Emergency papers when you need key IDs fast.']],s=Math.min(m.s,2),t=T[s];
+ return'<div style="text-align:center"><div style="font-size:56px">'+t[0]+'</div><h2>'+t[1]+'</h2><p>'+t[2]+'</p><p class="note">Step '+(s+1)+' of 3</p></div><div class="acts" style="justify-content:center">'+(s>0?'<button class="btn g" data-a="tourback">Back</button>':'')+(s<2?'<button class="btn" data-a="tournext">Next</button>':'<button class="btn" data-a="tourdone">Start using Kagaz</button>')+(s<2?'<button class="btn g" data-a="tourdone">Skip</button>':'')+'</div>'}
+function meHtml(){var n=(PROF&&PROF.name)||'You';return'<div class="av">'+esc(n.trim().charAt(0).toUpperCase()||'K')+'</div><h2 style="text-align:center">'+esc(n)+'</h2><div class="idbox"><small>Your login ID (mobile number)</small><b>'+esc(fmtPhone(PROF&&PROF.phone))+'</b></div><div class="kv"><span>PIN lock</span><span>On</span></div><div class="kv"><span>Encryption</span><span>'+(ENC.on?'On':'Off')+'</span></div><div class="kv"><span>Family sync</span><span>'+(SYNC.state==='on'?'On':'Off')+'</span></div>'+(SYNC.me?'<div class="kv"><span>Claude account</span><span>'+esc(SYNC.me)+'</span></div>':'')+'<div class="kv"><span>Papers · items · people</span><span>'+S.docs.length+' · '+S.items.length+' · '+S.members.length+'</span></div><p class="note">You use this mobile number to reset your PIN. It stays on this device.</p><div class="acts"><button class="btn g" data-a="simple">Simple big-text mode: '+(SIMPLE?'On':'Off')+'</button><button class="btn g" data-a="tour">Show the tour</button></div><div class="acts"><button class="btn" data-a="lock">Lock now</button><button class="btn g" data-a="close">Close</button></div>'}
+var SCAN_PROMPT='Read this photo of an Indian ID or household paper (Aadhaar, PAN, passport, driving licence, voter ID, insurance policy, vehicle RC, PUC certificate, LIC policy, FD, certificate or similar). Reply with JSON only, in this shape: {"type":"aadhaar|pan|passport|dl|voter|insurance|vins|puc|rc|lic|fd|school|property|other","name":"a short title such as Activa insurance or Passport","holder":"the person name on it or empty","number":"the main ID, policy or document number exactly as printed, or empty","expiry":"the expiry, valid-until or renewal-due date as YYYY-MM-DD, or empty if none is printed","text":"the readable printed words on the paper in one line, up to 400 characters"}. Use an empty string whenever you are unsure. Never guess.';
+function fillScan(r,f){r=r||{};if(TYPES[r.type])f.type=r.type;f.name=(r.name&&String(r.name).trim())?String(r.name).trim().slice(0,60):TYPES[f.type][0];var n=String(r.number||'').trim();if(n){if(f.type==='aadhaar'){var dg=n.replace(/\D/g,'');if(dg.length>=12)n='XXXX XXXX '+dg.slice(-4)}f.num=n.slice(0,40)}if(/^\d{4}-\d{2}-\d{2}$/.test(r.expiry||''))f.exp=r.expiry;var h=String(r.holder||'').toLowerCase();if(h)S.members.forEach(function(m){var nm=m.name.toLowerCase();if(nm.length>2&&h.indexOf(nm)>-1)f.member=m.id});var t=String(r.text||'').replace(AAD,'XXXX XXXX $3').trim();if(t)f.txt=t.slice(0,500)}
+function scanDo(){if(!SAMP||SCANNING||!view.modal||view.modal.t!=='add')return;snapForm();var f=view.modal.f;if(!f.img)return;var blob=SCAN||dataBlob(f.img);SCANNING=true;view.scanErr='';view.scanOk=null;render();SAMP.json(SCAN_PROMPT,{images:[blob],cache:false}).then(function(r){fillScan(r,f);view.scanOk=f}).catch(function(e){view.scanErr=(e&&e.code==='not_granted')?'Permission to read photos was declined.':'Couldn’t read this photo. Try a clearer one or type the details.'}).then(function(){SCANNING=false;render()})}
+function imgP(file,max,q,asBlob){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);if(asBlob)c.toBlob(function(b){b?res(b):rej()},'image/jpeg',q);else res(c.toDataURL('image/jpeg',q))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+function multiRead(files){if(!SAMP)return;var list=Array.prototype.slice.call(files,0,6),m=view.multi={items:[],busy:true,msg:'Reading 1 of '+list.length+'…'};render();
+ list.reduce(function(p,file,i){return p.then(function(){m.msg='Reading '+(i+1)+' of '+list.length+'…';render();return Promise.all([imgP(file,640,.5,false),imgP(file,1400,.85,true)]).then(function(r){var f={type:'other',name:'',member:view.member==='all'?S.members[0].id:view.member,exp:'',num:'',img:r[0],sel:true};return SAMP.json(SCAN_PROMPT,{images:[r[1]],cache:false}).then(function(j){fillScan(j,f)}).catch(function(){f.err=true;f.name='Couldn’t read this one';f.sel=false}).then(function(){m.items.push(f)})}).catch(function(){})})},Promise.resolve()).then(function(){m.busy=false;m.msg='';render()})}
+function addMulti(){var m=view.multi;if(!m)return;var n=0;m.items.forEach(function(f){if(!f.sel)return;var d=Object.assign({},f);delete d.sel;delete d.err;d.id='d'+Date.now()+n;n++;addHist(d,'Added from a scan');S.docs.push(d)});view.multi=null;view.modal=null;save();toast(n+(n===1?' paper added':' papers added'))}
+function multiHtml(){var m=view.multi||{items:[]},h='<h2>Scan several papers</h2>';if(m.busy)return h+'<p>'+esc(m.msg||'Reading…')+'</p><p class="note">This can take a few seconds per photo.</p>';
+ if(m.items.length){var n=m.items.filter(function(f){return f.sel}).length;return h+'<p class="note" style="margin-top:0">Check what was found. Untick any you don’t want. You can edit details later.</p>'+m.items.map(function(f,i){var t=TYPES[f.type]||TYPES.other;return'<button class="ck" data-a="msel" data-v="'+i+'">'+(f.sel?'☑':'☐')+' '+t[1]+' <b>'+esc(f.name)+'</b><br><small style="color:var(--mute)">'+esc(f.num||'no number')+' · '+(f.exp?'expires '+fmt(f.exp):'no expiry found')+'</small></button>'}).join('')+'<div class="acts"><button class="btn" data-a="madd"'+(n?'':' disabled')+'>Add '+n+' selected</button><button class="btn g" data-a="mcancel">Cancel</button></div>'}
+ return h+'<p>Choose up to 6 photos, one paper per photo. Claude reads each one and fills in the details, so the photos are sent to Claude.</p><input class="in" type="file" id="m_files" accept="image/*" multiple><label class="btn g camb">📷 Take a photo<input type="file" id="m_cam" accept="image/*" capture="environment" hidden></label><div class="acts"><button class="btn g" data-a="mcancel">Cancel</button></div>'}
+function idxCount(){return S.docs.filter(function(d){return d.img&&!d.txt}).length}
+function indexPhotos(){if(!SAMP||SCANNING)return;var todo=S.docs.filter(function(d){return d.img&&!d.txt}).slice(0,8);if(!todo.length)return;SCANNING=true;toast('Reading '+todo.length+' photos…');
+ todo.reduce(function(p,d){return p.then(function(){return SAMP.json('Read this photo of a paper. Reply with JSON only: {"text":"the readable printed words in one line, up to 400 characters"}. Use an empty string if unreadable.',{images:[dataBlob(d.img)],cache:false}).then(function(j){var t=String((j&&j.text)||'').replace(AAD,'XXXX XXXX $3').trim();d.txt=t.slice(0,500)||'-'}).catch(function(){})})},Promise.resolve()).then(function(){SCANNING=false;save();toast('Done. Search now finds words inside those photos.')})}
+var UNA=[];SYNC.uid='';SYNC.access=null;SYNC.reqs=[];SYNC.names={};SYNC.found=[];SYNC.isOwner=false;SYNC.watchingReqs=false;
+function pagesHtml(f){var p=pagesOf(f);return'<label for="f_img">Photos or scans ('+p.length+' of 3)</label>'+(p.length?'<div class="pages">'+p.map(function(u,i){return'<span class="pg"><img src="'+u+'" alt="Page '+(i+1)+'"><button data-a="rmpage" data-v="'+i+'" aria-label="Remove page '+(i+1)+'">×</button></span>'}).join('')+'</div>':'')+(p.length<3?'<input class="in" type="file" id="f_img" accept="image/*"><label class="btn g camb">📷 Take a photo<input type="file" id="f_cam" accept="image/*" capture="environment" hidden></label>'+(p.length?'<p class="note" style="margin-top:4px">Add the back of a card or another page.</p>':''):'')}
+function killSync(){clearTimeout(SYNC.timer);UNS.concat(UNA).forEach(function(u){try{u()}catch(e){}});UNS=[];UNA=[];DB=null;SYNC.watchingReqs=false}
+function isMgr(){return!!SYNC.uid&&(SYNC.isOwner||!!(SYNC.access&&SYNC.access.owner===SYNC.uid))}
+function allowed(){var a=SYNC.access;return!a||!a.require||SYNC.isOwner||a.owner===SYNC.uid||!!(SYNC.uid&&a.ok&&a.ok[SYNC.uid])}
+function armTimer(){clearTimeout(SYNC.timer);SYNC.timer=setTimeout(function(){if(SYNC.state==='connecting'){killSync();SYNC.state='error';SYNC.err='Couldn’t reach the family vault yet. Check your connection and try again.';render()}},10000)}
+function loadNames(){if(!(window.claude&&window.claude.use))return;var a=SYNC.access,ids=Object.keys((a&&a.ok)||{}).concat(SYNC.reqs.map(function(r){return r.u}),SYNC.uid?[SYNC.uid]:[]).filter(Boolean);if(!ids.length)return;window.claude.use('user').then(function(u){return u&&u.profiles(ids)}).then(function(p){if(!p)return;Object.keys(p).forEach(function(k){if(p[k]&&p[k].name)SYNC.names[k]=p[k].name});render()}).catch(function(){})}
+function requestAccess(){if(!DB||!SYNC.uid)return;DB.doc('kg_req/'+SYNC.uid).set({u:SYNC.uid,t:Date.now()}).catch(fail)}
+function askJoin(){clearTimeout(SYNC.timer);SYNC.state='pending';requestAccess();view.modal={t:'fam'};render()}
+function stopData(){UNS.forEach(function(u){try{u()}catch(e){}});UNS=[]}
+function watchReqs(){if(SYNC.watchingReqs||!DB)return;SYNC.watchingReqs=true;UNA.push(DB.collection('kg_req').onSnapshot(function(snap){SYNC.reqs=snap.docs.map(function(d){var x=d.data()||{};return{u:x.u||d.id,t:x.t||0}});loadNames();render()},function(){}))}
+function watchAccess(){UNA.push(DB.doc('kg_meta/access').onSnapshot(function(s){if(s.metadata&&s.metadata.fromCache)return;SYNC.access=s.exists?s.data():null;loadNames();
+ if(SYNC.state==='pending'&&allowed()){beginData()}else if(SYNC.state==='on'&&!allowed()){stopData();SYNC.state='pending';requestAccess();view.modal={t:'fam'}}else if(SYNC.state==='on'&&isMgr())watchReqs();render()},function(){}))}
+function beginData(){SYNC.state='connecting';SYNC.got={};SYNC.local={docs:S.docs.slice(),items:S.items.slice(),members:S.members.slice()};armTimer();
+ KS.forEach(function(k){UNS.push(DB.collection('kg_'+k).onSnapshot(function(snap){onSnap(k,snap)},function(e){if(SYNC.state==='off')return;killSync();SYNC.state='error';SYNC.err='Sync stopped ('+((e&&e.code)||'error')+'). Your papers are still saved on this phone.';render()}))});if(isMgr())watchReqs();render()}
+function startSync(){if(SYNC.state==='on'||SYNC.state==='connecting'||SYNC.state==='pending')return;
+ if(!(window.claude&&window.claude.use)){SYNC.state='unavailable';render();return}
+ SYNC.state='connecting';SYNC.err='';SYNC.got={};SYNC.local={docs:S.docs.slice(),items:S.items.slice(),members:S.members.slice()};render();armTimer();
+ window.claude.use('user').then(function(u){if(!u)return;return u.me().then(function(m){SYNC.uid=m.id||'';SYNC.me=m.name||'';SYNC.isOwner=!!m.isOwner;if(u.can)u.can('data.write').then(function(v){SYNC.canWrite=v}).catch(function(){})})}).catch(function(){})
+  .then(function(){return window.claude.use('db')}).then(function(db){if(!db){killSync();SYNC.state='unavailable';render();return}DB=db;
+   return db.doc('kg_meta/access').get().then(function(s){SYNC.access=s.exists?s.data():null;watchAccess();loadNames();if(!allowed()){askJoin();return}beginData()})}).catch(function(){killSync();SYNC.state='unavailable';render()})}
+function putAccess(a){return DB.doc('kg_meta/access').set(a).catch(fail)}
+function fAct(kind,id){if(!DB)return;var a=SYNC.access;
+ if(kind==='create'){if(!SYNC.uid){toast('Sign in to Claude to choose who can join');return}var ok={};ok[SYNC.uid]=1;putAccess({owner:SYNC.uid,require:true,ok:ok});toast('Only people you allow can join now');return}
+ if(!a||!isMgr())return;var o2=Object.assign({},a.ok||{});
+ if(kind==='allow'){o2[id]=1;putAccess({owner:a.owner,require:true,ok:o2});DB.doc('kg_req/'+id).delete().catch(function(){})}
+ else if(kind==='deny'){DB.doc('kg_req/'+id).delete().catch(function(){})}
+ else if(kind==='remove'){delete o2[id];putAccess({owner:a.owner,require:true,ok:o2})}
+ else if(kind==='off'){DB.doc('kg_meta/access').delete().catch(fail)}}
+function fSearch(){var q=val('f_srch').trim();if(q.length<2){toast('Type at least 2 letters');return}window.claude.use('user').then(function(u){return u&&u.search(q)}).then(function(r){SYNC.found=(r||[]).filter(function(p){return p.id&&!(SYNC.access&&SYNC.access.ok&&SYNC.access.ok[p.id])}).slice(0,6);SYNC.found.forEach(function(p){if(p.name)SYNC.names[p.id]=p.name});render()}).catch(function(){toast('Search isn’t available here')})}
+function accessHtml(){var a=SYNC.access,nm=function(id){return esc(SYNC.names[id]||(id===SYNC.uid?'You':'Someone'))+(id===SYNC.uid&&SYNC.names[id]?' (you)':'')},hd='<h3 style="margin-top:14px;font-size:16px">Who can join</h3>';
+ if(!a)return hd+'<p class="note" style="margin-top:0">Right now anyone who can open this page can join the vault.'+(SYNC.uid?'':' Sign in to Claude to choose who can join.')+'</p>'+(SYNC.uid&&SYNC.canWrite!==false?'<div class="acts" style="margin-top:8px"><button class="btn g" data-a="fcreate">Choose who can join</button></div><p class="note">People already syncing will need to be allowed again.</p>':'');
+ var ok=Object.keys(a.ok||{}),mg=isMgr(),h=hd+'<p class="note" style="margin-top:0">Only the people below can open this vault.</p>'+ok.map(function(id){return'<div class="kv"><span>'+nm(id)+(id===a.owner?' · owner':'')+'</span><span>'+(mg&&id!==a.owner&&id!==SYNC.uid?'<button class="chip" data-a="fremove" data-v="'+esc(id)+'">Remove</button>':'')+'</span></div>'}).join('');
+ if(mg){var rq=SYNC.reqs.filter(function(r){return!(a.ok&&a.ok[r.u])});if(rq.length)h+='<h3 style="margin-top:14px;font-size:16px">Waiting for approval</h3>'+rq.map(function(r){return'<div class="kv"><span>'+nm(r.u)+'</span><span><button class="chip" data-a="fallow" data-v="'+esc(r.u)+'">Allow</button> <button class="chip" data-a="fdeny" data-v="'+esc(r.u)+'">Decline</button></span></div>'}).join('');
+  h+='<label for="f_srch">Add someone by name</label><div class="ask"><input class="search" id="f_srch" placeholder="Search by name"><button class="mic" data-a="fsearch">Search</button></div>'+SYNC.found.map(function(p){return'<div class="kv"><span>'+esc(p.name||'Someone')+'</span><span><button class="chip" data-a="fallow" data-v="'+esc(p.id)+'">Allow</button></span></div>'}).join('')+'<div class="acts"><button class="btn g" data-a="foff">Let anyone with the link join</button></div>'}
+ return h+'<p class="note">This list decides who the app lets in. To keep photos and numbers private from anyone else who can open the page, also turn on encryption.</p>'}
+function famHtml(){var s=SYNC.state,cl='<button class="btn g" data-a="close">Close</button>';
+ if(s==='on')return'<h2>Family sync is on</h2><p>Everyone allowed into this vault sees the same papers and items, usually within a few seconds.</p>'+(SYNC.me?'<p class="note">Signed in as '+esc(SYNC.me)+'.</p>':'')+(SYNC.canWrite===false?'<p class="note" style="color:var(--bad)">You have view-only access. Ask the owner for edit access so you can add papers.</p>':'')+accessHtml()+'<div class="acts"><button class="btn g" data-a="synoff">Turn off on this phone</button>'+cl+'</div>';
+ if(s==='pending')return'<h2>Waiting for approval</h2><p>'+(SYNC.uid?'The vault owner has been asked to let you in. This screen updates by itself once you are allowed.':'Sign in to Claude to ask for access to this vault.')+'</p><div class="acts"><button class="btn g" data-a="synoff">Turn off on this phone</button>'+cl+'</div>';
+ if(s==='connecting')return'<h2>Connecting…</h2><p>Reaching your family vault.</p><div class="acts">'+cl+'</div>';
+ return'<h2>Family sync</h2>'+(s==='unavailable'?'<p class="err" role="alert">Sync isn’t available here. Open Kagaz from its link in Claude while signed in.</p>':s==='error'?'<p class="err" role="alert">'+esc(SYNC.err)+'</p>':'')+'<p>Keep one shared set of papers and “where I kept it” notes for the whole family.</p><ol style="padding-left:20px;margin:0 0 8px"><li>Share this page from Claude with your family and give them edit access.</li><li>Each person opens the same link and turns on sync here.</li><li>Once sync is on, you can choose exactly who is allowed to join.</li><li>The first person to turn it on uploads their papers. If a family vault already exists, your phone’s list is replaced by it.</li></ol><p class="note">Everyone allowed in can see every paper and photo, and so can the page owner. Share only with people you trust, and never with a public link.</p><div class="acts"><button class="btn" data-a="synon">Turn on family sync</button>'+(hasSamples()?'<button class="btn g" data-a="clean">Remove sample papers</button>':'')+cl+'</div>'}
+function signOut(){stopSync();[KEY,'kagaz.pin','kagaz.profile','kagaz.enc','kagaz.sync','kagaz.tour'].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});PIN=null;PROF=null;ENC={on:false,salt:'',check:'',wk:''};FK=null;RAWFK=null;CURPIN='';SEALED=false;S=seed();SYNC.access=null;SYNC.reqs=[];SYNC.names={};SYNC.found=[];SYNC.me='';SYNC.uid='';view.modal=null;view.confirmDel=false;view.locked=false;view.auth='new';view.af={};view.aerr='';view.tab='papers';view.member='all';view.grp='all';view.q='';view.filter='all';render()}
+function meHtml(){var n=(PROF&&PROF.name)||'You';return'<div class="av">'+esc(n.trim().charAt(0).toUpperCase()||'K')+'</div><h2 style="text-align:center">'+esc(n)+'</h2><div class="idbox"><small>Your login ID (mobile number)</small><b>'+esc(fmtPhone(PROF&&PROF.phone))+'</b></div><div class="kv"><span>PIN lock</span><span>On</span></div><div class="kv"><span>Encryption</span><span>'+(ENC.on?'On':'Off')+'</span></div><div class="kv"><span>Family sync</span><span>'+(SYNC.state==='on'?'On':'Off')+'</span></div>'+(SYNC.me?'<div class="kv"><span>Claude account</span><span>'+esc(SYNC.me)+'</span></div>':'')+'<div class="kv"><span>Papers · items · people</span><span>'+S.docs.length+' · '+S.items.length+' · '+S.members.length+'</span></div><p class="note">You use this mobile number to reset your PIN. It stays on this device.</p><div class="acts"><button class="btn g" data-a="simple">Simple big-text mode: '+(SIMPLE?'On':'Off')+'</button><button class="btn g" data-a="tour">Show the tour</button></div><div class="acts"><button class="btn" data-a="lock">Lock now</button><button class="btn g" data-a="close">Close</button></div><div class="acts" style="margin-top:10px">'+(view.confirmDel?'<button class="btn d" data-a="signout">Tap again to sign out</button>':'<button class="btn g" data-a="signout" style="color:var(--bad)">Sign out</button>')+'</div><p class="note">Signing out removes your profile, PIN and the papers saved on this phone'+(SYNC.state==='on'?'. Your family vault stays safe online and you can sign back in later.':'. Save a backup first (🔒 then Backup and restore), because nothing is stored online.')+'</p>'}
+var THEME='light';try{THEME=localStorage.getItem('kagaz.theme')||'light'}catch(e){}
+function isDark(){return THEME==='dark'||(THEME==='auto'&&!!window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)}
+function applyTheme(){try{document.documentElement.setAttribute('data-theme',THEME==='auto'?'':THEME)}catch(e){}}
+function setTheme(t){THEME=t;try{localStorage.setItem('kagaz.theme',t)}catch(e){}applyTheme()}
+function meHtml(){var n=(PROF&&PROF.name)||'You';return'<div class="av">'+esc(n.trim().charAt(0).toUpperCase()||'K')+'</div><h2 style="text-align:center">'+esc(n)+'</h2><div class="idbox"><small>Your login ID (mobile number)</small><b>'+esc(fmtPhone(PROF&&PROF.phone))+'</b></div><div class="kv"><span>PIN lock</span><span>On</span></div><div class="kv"><span>Encryption</span><span>'+(ENC.on?'On':'Off')+'</span></div><div class="kv"><span>Family sync</span><span>'+(SYNC.state==='on'?'On':'Off')+'</span></div>'+(SYNC.me?'<div class="kv"><span>Claude account</span><span>'+esc(SYNC.me)+'</span></div>':'')+'<div class="kv"><span>Papers · items · people</span><span>'+S.docs.length+' · '+S.items.length+' · '+S.members.length+'</span></div><p class="note">You use this mobile number to reset your PIN. It stays on this device.</p><label>Appearance</label><div class="seg">'+[['light','☀️ Light'],['dark','🌙 Dark'],['auto','Auto']].map(function(x){return'<button data-a="thm" data-v="'+x[0]+'" aria-pressed="'+(THEME===x[0])+'">'+x[1]+'</button>'}).join('')+'</div><div class="acts"><button class="btn g" data-a="simple">Simple big-text mode: '+(SIMPLE?'On':'Off')+'</button><button class="btn g" data-a="tour">Show the tour</button></div><div class="acts"><button class="btn" data-a="lock">Lock now</button><button class="btn g" data-a="close">Close</button></div><div class="acts" style="margin-top:10px">'+(view.confirmDel?'<button class="btn d" data-a="signout">Tap again to sign out</button>':'<button class="btn g" data-a="signout" style="color:var(--bad)">Sign out</button>')+'</div><p class="note">Signing out removes your profile, PIN and the papers saved on this phone'+(SYNC.state==='on'?'. Your family vault stays safe online and you can sign back in later.':'. Save a backup first (🔒 then Backup and restore), because nothing is stored online.')+'</p>'}
+function modal(){var m=view.modal;if(!m)return'';var b='';
+ if(m.t==='add'){var f=m.f;b='<h2>'+(f.id?'Edit paper':'Add a paper')+'</h2><label for="f_type">What is it?</label><select class="in" id="f_type">'+Object.keys(TYPES).map(function(k){return'<option value="'+k+'"'+(f.type===k?' selected':'')+'>'+TYPES[k][1]+' '+TYPES[k][0]+'</option>'}).join('')+'</select>'+
+ '<label for="f_name">Name on the paper</label><input class="in" id="f_name" value="'+esc(f.name)+'" placeholder="e.g. Activa insurance">'+
+ '<div class="row"><div><label for="f_mem">Whose is it?</label><select class="in" id="f_mem">'+S.members.map(function(x){return'<option value="'+x.id+'"'+(f.member===x.id?' selected':'')+'>'+esc(x.name)+'</option>'}).join('')+'</select></div><div><label for="f_exp">Expiry date</label><input class="in" type="date" id="f_exp" value="'+esc(f.exp)+'"></div></div>'+
+ '<label for="f_num">Number (optional)</label><input class="in" id="f_num" value="'+esc(f.num)+'" placeholder="Policy, licence or ID number">'+'<label for="f_loc">Where is the original kept? (optional)</label><input class="in" id="f_loc" value="'+esc(f.loc||'')+'" placeholder="e.g. Grey file, bedroom almirari">'+'<label for="f_grp">Part of a group? (optional)</label><input class="in" id="f_grp" list="grps" value="'+esc(f.grp||'')+'" placeholder="e.g. Activa, Flat 302"><datalist id="grps">'+groupList().map(function(g){return'<option value="'+esc(g)+'">'}).join('')+'</datalist>'+ruleHtml(f)+
+ ''+pagesHtml(f)+
+ ''+scanHtml(f)+'<p class="note">Leave the expiry blank for papers that never expire, like Aadhaar. Photos stay on this device unless family sync is on.</p><div class="acts"><button class="btn" data-a="save">Save paper</button><button class="btn g" data-a="close">Cancel</button></div>'}
+ if(m.t==='view'){var d=S.docs.filter(function(x){return x.id===m.id})[0];if(!d)return'';var s=status(d);
+  b='<h2>'+TYPES[d.type][1]+' '+esc(d.name)+'</h2><span class="stamp '+s.c+'" style="display:inline-block;margin-bottom:8px">'+esc(s.a)+' '+esc(s.b)+'</span>'+pagesView(d)+
+  '<div class="kv"><span>Type</span><span>'+TYPES[d.type][0]+'</span></div><div class="kv"><span>Belongs to</span><span>'+esc(mname(d.member))+'</span></div><div class="kv"><span>Number</span><span>'+esc(d.num||'—')+'</span></div><div class="kv"><span>Kept at</span><span>'+esc(d.loc||'—')+'</span></div><div class="kv"><span>Expires</span><span>'+fmt(d.exp)+'</span></div>'+(d.handler?'<div class="kv"><span>Renewal</span><span>'+esc(d.handler)+' is handling it</span></div>':'')+(d.grp?'<div class="kv"><span>Part of</span><span>'+esc(d.grp)+'</span></div>':'')+checklistHtml(d)+viewsHtml(d)+histHtml(d)+
+  '<div class="acts"><button class="btn" data-a="share" data-v="'+d.id+'">Share</button><button class="btn g" data-a="edit" data-v="'+d.id+'">Edit</button>'+(d.exp&&days(d)<=60?'<button class="btn g" data-a="renew" data-v="'+d.id+'">I renewed it</button>':'')+(view.confirmDel?'<button class="btn d" data-a="del" data-v="'+d.id+'">Tap again to delete</button>':'<button class="btn g" data-a="del" data-v="'+d.id+'">Delete</button>')+'<button class="btn g" data-a="close">Close</button></div>'}
+ if(m.t==='em'){var ds=S.docs.filter(function(d){return TYPES[d.type][2]});
+  b='<h2>Emergency papers</h2><p class="note" style="margin-top:0">Key IDs and insurance, ready to show a hospital, police or bank.</p>'+(ds.map(function(d){return'<div class="em"><b>'+TYPES[d.type][1]+' '+esc(d.name)+'</b><br><span class="note">'+esc(mname(d.member))+' · '+esc(d.num||'no number saved')+'</span>'+pagesView(d)+'</div>'}).join('')||'<div class="empty">Add Aadhaar, PAN, passport or insurance to see them here.</div>')+'<div class="acts"><button class="btn g" data-a="close">Close</button></div>'}
+ if(m.t==='mem'){b='<h2>Add a family member</h2><label for="f_mn">Name</label><input class="in" id="f_mn" placeholder="e.g. Dadi"><div class="acts"><button class="btn" data-a="savem">Add person</button><button class="btn g" data-a="close">Cancel</button></div>'}
+ if(m.t==='fam'){b=famHtml()}
+ if(m.t==='enc'){b=encHtml()}
+ if(m.t==='bk'){b=bkHtml()}
+ if(m.t==='me'){b=meHtml()}
+ if(m.t==='tour'){b=tourHtml(m)}
+ if(m.t==='multi'){b=multiHtml()}
+ if(m.t==='secret'){b=secretHtml(m)}
+ if(m.t==='renew'){b='<h2>Renewed? Enter the new date</h2><label for="r_exp">New expiry date</label><input class="in" type="date" id="r_exp" value="'+esc(m.exp)+'"><p class="note">Reminders restart from this date.</p><div class="acts"><button class="btn" data-a="saverenew" data-v="'+m.id+'">Save new date</button><button class="btn g" data-a="close">Cancel</button></div>'}
+ if(m.t==='pin'){var form='<label for="p_new">New 4-digit PIN</label><input class="in" id="p_new" type="password" inputmode="numeric" maxlength="4" autocomplete="off"><label for="p_conf">Type it again</label><input class="in" id="p_conf" type="password" inputmode="numeric" maxlength="4" autocomplete="off"><p class="note">This locks the screen on this device. Saved photos and details are not encrypted, so keep your phone itself locked too.</p><div class="acts"><button class="btn" data-a="setpin">Turn on PIN lock</button><button class="btn g" data-a="close">Cancel</button></div>';
+  b=(!PIN||m.chg)?'<h2>'+(PIN?'Change PIN':'Set a PIN')+'</h2>'+form:'<h2>PIN lock is on</h2><p class="note" style="margin-top:0">Kagaz also locks itself when you switch away from this page.</p><div class="acts"><button class="btn" data-a="lock">Lock now</button><button class="btn g" data-a="chpin">Change PIN</button><button class="btn g" data-a="encm">Encryption'+(ENC.on?' is on':'')+'</button><button class="btn g" data-a="bkm">Backup and restore</button>'+''+'<button class="btn g" data-a="close">Close</button></div>'}
+ if(m.t==='item'){var g=m.f;b='<h2>'+(g.id?'Update where it is':'Where did you keep it?')+'</h2><label for="i_name">What is it?</label><input class="in" id="i_name" value="'+esc(g.name)+'" placeholder="e.g. Spare scooter key"><div class="row"><div><label for="i_room">Room</label><select class="in" id="i_room">'+Object.keys(ROOMS).map(function(r){return'<option'+((g.room===r||(r==='Other'&&!ROOMS[g.room]))?' selected':'')+'>'+r+'</option>'}).join('')+'</select></div><div><label for="i_by">Kept by</label><select class="in" id="i_by">'+S.members.map(function(x){return'<option value="'+x.id+'"'+(g.by===x.id?' selected':'')+'>'+esc(x.name)+'</option>'}).join('')+'</select></div></div>'+((g.room==='Other'||!ROOMS[g.room])?'<label for="i_other">Write the room name</label><input class="in" id="i_other" value="'+esc(ROOMS[g.room]?'':g.room)+'" placeholder="e.g. Garage, Shop, Balcony">':'')+'<label for="i_spot">Exactly where?</label><input class="in" id="i_spot" value="'+esc(g.spot)+'" placeholder="Blue box, top shelf of the almirari"><label for="i_img">Photo of the spot (optional)</label><input class="in" type="file" id="i_img" accept="image/*"><label class="btn g camb">📷 Take a photo<input type="file" id="i_cam" accept="image/*" capture="environment" hidden></label>'+(g.img?'<img class="img" alt="Saved photo" src="'+g.img+'">':'')+'<div class="acts"><button class="btn" data-a="savei">Save location</button><button class="btn g" data-a="close">Cancel</button></div>'}
+ if(m.t==='iview'){var it=S.items.filter(function(x){return x.id===m.id})[0];if(!it)return'';b='<h2>'+(ROOMS[it.room]||'📍')+' '+esc(it.name)+'</h2><div class="loc">'+esc(it.room)+' › '+esc(it.spot||'no details')+'</div>'+(it.img?'<img class="img" alt="Where '+esc(it.name)+' is kept" src="'+it.img+'">':'')+'<div class="kv"><span>Kept by</span><span>'+esc(mname(it.by))+'</span></div><div class="kv"><span>Last updated</span><span>'+fmt(it.date)+'</span></div>'+(it.seen?'<div class="kv"><span>Last seen here</span><span>'+esc(it.seen.w)+' · '+fmt(iso(new Date(it.seen.t)))+'</span></div>':'')+histHtml(it)+'<div class="acts"><button class="btn" data-a="still" data-v="'+it.id+'">✓ Still here</button><button class="btn g" data-a="edi" data-v="'+it.id+'">I moved it</button>'+(view.confirmDel?'<button class="btn d" data-a="deli" data-v="'+it.id+'">Tap again to delete</button>':'<button class="btn g" data-a="deli" data-v="'+it.id+'">Delete</button>')+'<button class="btn g" data-a="close">Close</button></div>'}
+ return'<div class="ov" data-a="bg"><div class="sheet" role="dialog" aria-modal="true">'+b+'</div></div>'}
+function val(id){var e=document.getElementById(id);return e?e.value:''}
+function snapForm(){var f=view.modal.f;f.type=val('f_type');f.name=val('f_name');f.member=val('f_mem');f.exp=val('f_exp');f.num=val('f_num');f.loc=val('f_loc')}
+function shrink(file,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.5))};im.src=r.result};r.readAsDataURL(file)}
+document.addEventListener('input',function(e){if(e.target.id==='q'){view.q=e.target.value;render()}else if(e.target.id==='wq'){view.wq=e.target.value;render()}});
+document.addEventListener('change',function(e){if((e.target.id==='m_files'||e.target.id==='m_cam')&&e.target.files.length){multiRead(e.target.files);return}if(e.target.id==='f_iss'){snapForm();var vf=view.modal.f,vm=VALID[vf.type];if(vf.iss&&vm)vf.exp=addMonths(vf.iss,vm);render();return}if(e.target.id==='i_room'){snapItem();render();return}if(e.target.id==='bk_file'&&e.target.files[0]){bkRead(e.target.files[0]);return}if((e.target.id==='i_img'||e.target.id==='i_cam')&&e.target.files[0]){snapItem();shrink(e.target.files[0],function(u){view.modal.f.img=u;render()});return}if((e.target.id==='f_img'||e.target.id==='f_cam')&&e.target.files[0]){snapForm();var ff=view.modal.f;if(pagesOf(ff).length>=3){toast('Up to 3 pages per paper');return}if(!ff.img)bigBlob(e.target.files[0]);shrink(e.target.files[0],function(u){var g=view.modal.f;if(!g.img)g.img=u;else g.more=(g.more||[]).concat([u]);render()})}
+ else if(e.target.id==='f_type'){var f=view.modal.f,old=TYPES[f.type][0];snapForm();if(!f.name||f.name===old)f.name=TYPES[f.type][0];render()}});
+document.addEventListener('click',function(e){var t=e.target.closest('[data-a]');if(!t)return;var a=t.dataset.a,v=t.dataset.v;
+ if(a==='bg'){if(e.target!==t)return;view.modal=null;view.confirmDel=false}
+ else if(a==='mem'){view.member=v}
+ else if(a==='flt'){view.filter=view.filter===v?'all':v}
+ else if(a==='add'){view.modal={t:'add',f:{type:'aadhaar',name:'Aadhaar',member:view.member==='all'?S.members[0].id:view.member,exp:'',num:'',img:''}}}
+ else if(a==='edit'){var d=S.docs.filter(function(x){return x.id===v})[0];view.modal={t:'add',f:Object.assign({},d)}}
+ else if(a==='save'){snapForm();var f=view.modal.f;if(!f.name.trim()){toast('Please enter a name for this paper');return}
+  if(f.id){var old=S.docs.filter(function(x){return x.id===f.id})[0]||{};histEdit(f,old);S.docs=S.docs.map(function(x){return x.id===f.id?f:x})}else{f.id='d'+Date.now();addHist(f,'Added');S.docs.push(f)}save();view.modal=null;toast('Saved')}
+ else if(a==='open'){view.modal={t:'view',id:v};view.confirmDel=false;logView(v)}
+ else if(a==='close'){view.modal=null;view.confirmDel=false}
+ else if(a==='em'){view.modal={t:'em'}}
+ else if(a==='addm'){view.modal={t:'mem'}}
+ else if(a==='savem'){var n=val('f_mn').trim();if(!n){toast('Please enter a name');return}S.members.push({id:'m'+Date.now(),name:n});save();view.modal=null;toast(n+' added')}
+ else if(a==='renew'){var rd=S.docs.filter(function(x){return x.id===v})[0],rb=new Date(rd.exp+'T00:00:00');if(rb<today())rb=today();rb.setFullYear(rb.getFullYear()+1);view.modal={t:'renew',id:v,exp:iso(rb)}}
+ else if(a==='saverenew'){var ne=val('r_exp');if(!ne){toast('Pick the new expiry date');return}S.docs.forEach(function(x){if(x.id===v){x.exp=ne;x.handler='';x.chk=[];addHist(x,'Renewed. New expiry '+fmt(ne))}});save();view.modal=null;toast('Renewed. Reminders restart from the new date')}
+ else if(a==='del'){if(!view.confirmDel){view.confirmDel=true}else{S.docs=S.docs.filter(function(x){return x.id!==v});save();view.modal=null;view.confirmDel=false;toast('Deleted')}}
+ else if(a==='claim'){S.docs.forEach(function(x){if(x.id===v){x.handler=who();addHist(x,'Taking care of the renewal')}});save();toast('Your family can now see you are handling it')}
+ else if(a==='tick'){var pq=v.split('|'),ti=+pq[1];S.docs.forEach(function(x){if(x.id===pq[0]){var c=(x.chk||[]).slice(),k=c.indexOf(ti);if(k>-1)c.splice(k,1);else c.push(ti);x.chk=c}});save()}
+ else if(a==='ics'){icsSave();return}
+ else if(a==='simple'){SIMPLE=!SIMPLE;try{localStorage.setItem('kagaz.simple',SIMPLE?'1':'0')}catch(x){}applySimple()}
+ else if(a==='tour'){view.modal={t:'tour',s:0}}
+ else if(a==='tournext'){view.modal={t:'tour',s:view.modal.s+1}}
+ else if(a==='tourback'){view.modal={t:'tour',s:Math.max(0,view.modal.s-1)}}
+ else if(a==='tourdone'){try{localStorage.setItem('kagaz.tour','1')}catch(x){}view.modal=null}
+ else if(a==='multi'){view.multi={items:[],busy:false,msg:''};view.modal={t:'multi'}}
+ else if(a==='msel'){var mi=view.multi.items[+v];mi.sel=!mi.sel}
+ else if(a==='madd'){addMulti();return}
+ else if(a==='mcancel'){view.multi=null;view.modal=null}
+ else if(a==='index'){indexPhotos();return}
+ else if(a==='signout'){if(!view.confirmDel){view.confirmDel=true}else{signOut();return}}
+ else if(a==='fcreate'){fAct('create');return}
+ else if(a==='fallow'){fAct('allow',v);return}
+ else if(a==='fdeny'){fAct('deny',v);return}
+ else if(a==='fremove'){fAct('remove',v);return}
+ else if(a==='foff'){fAct('off');return}
+ else if(a==='fsearch'){fSearch();return}
+ else if(a==='theme'){setTheme(isDark()?'light':'dark')}
+ else if(a==='thm'){setTheme(v)}
+ else if(a==='me'){view.modal={t:'me'};view.confirmDel=false}
+ else if(a==='grp'){view.grp=v}
+ else if(a==='addg'){view.modal={t:'add',f:{type:'other',name:'',member:view.member==='all'?S.members[0].id:view.member,exp:'',num:'',img:'',grp:v}}}
+ else if(a==='rmpage'){snapForm();var pf=view.modal.f,pi=+v;if(pi===0){pf.img=(pf.more||[])[0]||'';pf.more=(pf.more||[]).slice(1);SCAN=null}else{pf.more=(pf.more||[]).filter(function(_,j){return j!==pi-1})}}
+ else if(a==='still'){S.items.forEach(function(x){if(x.id===v){x.seen={t:Date.now(),w:who()};addHist(x,'Checked: still here')}});save();toast('Marked as still here')}
+ else if(a==='bkm'){view.modal={t:'bk'};view.restore=null;view.confirmDel=false}
+ else if(a==='bksave'){bkSave();return}
+ else if(a==='bkmerge'){bkApply('merge');return}
+ else if(a==='bkrep'){if(!view.confirmDel){view.confirmDel=true}else{bkApply('replace');return}}
+ else if(a==='bkcancel'){view.restore=null;view.confirmDel=false}
+ else if(a==='encm'){view.modal={t:'enc'};view.encErr='';view.confirmDel=false}
+ else if(a==='encon'){encOn();return}
+ else if(a==='encoff'){if(!view.confirmDel){view.confirmDel=true}else{view.confirmDel=false;encOff();return}}
+ else if(a==='secok'){secretSubmit();return}
+ else if(a==='seccancel'){stopSync();view.modal=null;toast('Sync is off on this phone')}
+ else if(a==='scan'){scanDo();return}
+ else if(a==='shareplan'){sharePlan();return}
+ else if(a==='fam'){view.modal={t:'fam'};loadNames()}
+ else if(a==='synon'){startSync();return}
+ else if(a==='synoff'){stopSync();toast('Sync is off on this phone')}
+ else if(a==='clean'){S.docs=S.docs.filter(function(x){return SAMPLE_D.indexOf(x.id)<0});S.items=S.items.filter(function(x){return SAMPLE_I.indexOf(x.id)<0});save();toast('Sample papers removed')}
+ else if(a==='k'){press(v);return}
+ else if(a==='acreate'){authSubmit('new');return}
+ else if(a==='areset'){authSubmit('forgot');return}
+ else if(a==='aback'){view.auth='';view.aerr='';view.af={};view.locked=true}
+ else if(a==='forgot'){view.auth='forgot';view.aerr='';view.af={}}
+ else if(a==='notif'){try{if(!('Notification' in window)){toast('This browser can’t show alerts');return}Notification.requestPermission().then(function(p){toast(p==='granted'?'Alerts are on while Kagaz is open':'Alerts are blocked in this browser');checkAlerts()}).catch(function(){toast('Alerts aren’t available here')})}catch(x){toast('Alerts aren’t available here')}return}
+ else if(a==='pin'){view.modal={t:'pin'};view.confirmDel=false}
+ else if(a==='chpin'){view.modal={t:'pin',chg:true}}
+ else if(a==='lock'){view.locked=true;view.modal=null;pinbuf='';pmsg=''}
+ else if(a==='rmpin'){if(!view.confirmDel){view.confirmDel=true}else{try{localStorage.removeItem('kagaz.pin')}catch(x){}PIN=null;view.modal=null;view.confirmDel=false;toast('PIN lock removed')}}
+ else if(a==='setpin'){var p1=val('p_new'),p2=val('p_conf');if(!/^\d{4}$/.test(p1)){toast('Use exactly 4 digits');return}if(p1!==p2){toast('The two PINs do not match');return}
+  var salt=String(Math.random()).slice(2);hashPin(p1,salt).then(function(h){PIN={h:h,s:salt};try{localStorage.setItem('kagaz.pin',JSON.stringify(PIN))}catch(x){}CURPIN=p1;if(ENC.on&&FK)rewrap(p1);view.modal=null;toast('PIN lock is on')});return}
+ else if(a==='tab'){view.tab=v}
+ else if(a==='room'){view.room=v}
+ else if(a==='lang'){view.lang=LANGS[(LANGS.indexOf(view.lang)+1)%3];toast('Voice language: '+LN[view.lang]);return}
+ else if(a==='voice'){voice();return}
+ else if(a==='addi'){view.modal={t:'item',f:{name:'',room:view.room==='all'?'Hall':view.room,spot:'',by:S.members[0].id,img:''}}}
+ else if(a==='openi'){view.modal={t:'iview',id:v};view.confirmDel=false}
+ else if(a==='edi'){var it=S.items.filter(function(x){return x.id===v})[0];view.modal={t:'item',f:Object.assign({},it)}}
+ else if(a==='savei'){snapItem();var f2=view.modal.f;if(!f2.name.trim()){toast('Please enter what the item is');return}f2.date=iso(today());if(f2.id){var oi=S.items.filter(function(x){return x.id===f2.id})[0]||{};itemHist(f2,oi);S.items=S.items.map(function(x){return x.id===f2.id?f2:x})}else{f2.id='i'+Date.now();addHist(f2,'Put at '+f2.room+' › '+(f2.spot||'no details'));f2.seen={t:Date.now(),w:who()};S.items.unshift(f2)}save();view.modal=null;toast('Saved – you can now find it here')}
+ else if(a==='deli'){if(!view.confirmDel){view.confirmDel=true}else{S.items=S.items.filter(function(x){return x.id!==v});save();view.modal=null;view.confirmDel=false;toast('Deleted')}}
+ else if(a==='share'){var d2=S.docs.filter(function(x){return x.id===v})[0],txt=TYPES[d2.type][0]+' – '+d2.name+'\nBelongs to: '+mname(d2.member)+'\nNumber: '+(d2.num||'—')+'\nExpires: '+fmt(d2.exp);
+  if(navigator.share){navigator.share({title:d2.name,text:txt}).catch(function(){})}
+  else{try{navigator.clipboard.writeText(txt).then(function(){toast('Details copied')},function(){toast('Could not copy')})}catch(x){toast('Could not copy')}}return}
+ render()});
+try{PIN=JSON.parse(localStorage.getItem('kagaz.pin'))}catch(e){PIN=null}
+if(!PIN||!PIN.h)PIN=null;try{PROF=JSON.parse(localStorage.getItem('kagaz.profile'))}catch(e){PROF=null}if(!PROF||!PROF.name)PROF=null;view.locked=!!PIN&&!!PROF;view.auth=(!PIN||!PROF)?'new':'';
+document.addEventListener('visibilitychange',function(){if(document.hidden&&PIN&&!view.locked){view.locked=true;view.modal=null;pinbuf='';pmsg='';render()}});
+document.addEventListener('keydown',function(e){if(!view.locked)return;if(/^\d$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('⌫')});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)checkAlerts()});
+var lastBeat=Date.now();
+function lockNow(){if(PIN&&PROF&&!view.auth&&!view.locked){view.locked=true;view.modal=null;pinbuf='';pmsg='';render()}}
+window.addEventListener('pagehide',lockNow);
+window.addEventListener('pageshow',function(e){if(e.persisted)lockNow()});
+document.addEventListener('freeze',lockNow);
+document.addEventListener('resume',lockNow);
+setInterval(function(){var n=Date.now();if(n-lastBeat>4000)lockNow();lastBeat=n},1000);
+load();render();setInterval(checkAlerts,3600000);
+try{SIMPLE=localStorage.getItem('kagaz.simple')==='1'}catch(e){}applySimple();applyTheme();startScanCap();
+</script>
+</body>
+</html>
