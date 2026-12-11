@@ -477,6 +477,22 @@ function isDark(){return THEME==='dark'||(THEME==='auto'&&!!window.matchMedia&&w
 function applyTheme(){try{document.documentElement.setAttribute('data-theme',THEME==='auto'?'':THEME)}catch(e){}}
 function setTheme(t){THEME=t;try{localStorage.setItem('kagaz.theme',t)}catch(e){}applyTheme()}
 function meHtml(){var n=(PROF&&PROF.name)||'You';return'<div class="av">'+esc(n.trim().charAt(0).toUpperCase()||'K')+'</div><h2 style="text-align:center">'+esc(n)+'</h2><div class="idbox"><small>Your login ID (mobile number)</small><b>'+esc(fmtPhone(PROF&&PROF.phone))+'</b></div><div class="kv"><span>PIN lock</span><span>On</span></div><div class="kv"><span>Encryption</span><span>'+(ENC.on?'On':'Off')+'</span></div><div class="kv"><span>Family sync</span><span>'+(SYNC.state==='on'?'On':'Off')+'</span></div>'+(SYNC.me?'<div class="kv"><span>Claude account</span><span>'+esc(SYNC.me)+'</span></div>':'')+'<div class="kv"><span>Papers · items · people</span><span>'+S.docs.length+' · '+S.items.length+' · '+S.members.length+'</span></div><p class="note">You use this mobile number to reset your PIN. It stays on this device.</p><label>Appearance</label><div class="seg">'+[['light','☀️ Light'],['dark','🌙 Dark'],['auto','Auto']].map(function(x){return'<button data-a="thm" data-v="'+x[0]+'" aria-pressed="'+(THEME===x[0])+'">'+x[1]+'</button>'}).join('')+'</div><div class="acts"><button class="btn g" data-a="simple">Simple big-text mode: '+(SIMPLE?'On':'Off')+'</button><button class="btn g" data-a="tour">Show the tour</button></div><div class="acts"><button class="btn" data-a="lock">Lock now</button><button class="btn g" data-a="close">Close</button></div><div class="acts" style="margin-top:10px">'+(view.confirmDel?'<button class="btn d" data-a="signout">Tap again to sign out</button>':'<button class="btn g" data-a="signout" style="color:var(--bad)">Sign out</button>')+'</div><p class="note">Signing out removes your profile, PIN and the papers saved on this phone'+(SYNC.state==='on'?'. Your family vault stays safe online and you can sign back in later.':'. Save a backup first (🔒 then Backup and restore), because nothing is stored online.')+'</p>'}
+var pickUntil=0;
+document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var l=t.closest('label');if((t.tagName==='INPUT'&&t.type==='file')||(l&&l.querySelector&&l.querySelector('input[type=file]')))pickUntil=Date.now()+180000},true);
+document.addEventListener('change',function(e){if(e.target&&e.target.type==='file')pickUntil=Date.now()+10000},true);
+function syncFail(msg){killSync();SYNC.state='error';SYNC.err=msg;render()}
+function startSync(){if(SYNC.state==='on'||SYNC.state==='connecting'||SYNC.state==='pending')return;
+ var tip=' Open Kagaz from its published link in Claude while signed in, then try again.';
+ if(!(window.claude&&window.claude.use)){syncFail('Sync isn’t available in this view (no Claude connection).'+tip);return}
+ SYNC.state='connecting';SYNC.err='';SYNC.got={};SYNC.local={docs:S.docs.slice(),items:S.items.slice(),members:S.members.slice()};render();armTimer();
+ window.claude.use('user').then(function(u){if(!u)return;return u.me().then(function(m){SYNC.uid=(m&&m.id)||'';SYNC.me=(m&&m.name)||'';SYNC.isOwner=!!(m&&m.isOwner);if(u.can)u.can('data.write').then(function(v){SYNC.canWrite=v}).catch(function(){})})}).catch(function(){})
+  .then(function(){return window.claude.use('db')}).then(function(db){if(!db){syncFail('Sync isn’t available in this view (shared storage was not granted).'+tip);return}DB=db;
+   return db.doc('kg_meta/access').get().then(function(s){SYNC.access=s.exists?s.data():null;watchAccess();loadNames();if(!allowed()){askJoin();return}beginData()})}).catch(function(e){syncFail('Sync couldn’t start ('+((e&&(e.code||e.message))||'unknown error')+'). Your papers are still saved on this phone.')})}
+function saveFile(name,text,mime){return(window.claude&&window.claude.use?window.claude.use('downloads'):Promise.resolve(null)).then(function(dl){if(dl)return dl.save({filename:name,data:text}).then(function(){return'saved'});
+ try{var f=new File([text],name,{type:mime});if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title:name}).then(function(){return'shared'})}catch(e){if(e&&e.name==='AbortError')throw e}
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){try{URL.revokeObjectURL(a.href);a.remove()}catch(e){}},3000);return'downloaded'})}
+function bkSave(){bkMake().then(function(t){return saveFile('kagaz-backup-'+iso(today())+'.json',t,'application/json')}).then(function(r){toast(r==='downloaded'?'Backup downloaded':'Backup saved')}).catch(function(e){toast(e&&e.name==='AbortError'?'Backup was not saved':'Couldn’t save the backup file here.')})}
+function icsSave(){var t=icsMake();if(!t){toast('Add a paper with an expiry date first');return}saveFile('kagaz-reminders.ics',t,'text/calendar').then(function(){toast('Open the file to add the reminders to your calendar')}).catch(function(e){toast(e&&e.name==='AbortError'?'Reminders were not saved':'Couldn’t save the file here.')})}
 function modal(){var m=view.modal;if(!m)return'';var b='';
  if(m.t==='add'){var f=m.f;b='<h2>'+(f.id?'Edit paper':'Add a paper')+'</h2><label for="f_type">What is it?</label><select class="in" id="f_type">'+Object.keys(TYPES).map(function(k){return'<option value="'+k+'"'+(f.type===k?' selected':'')+'>'+TYPES[k][1]+' '+TYPES[k][0]+'</option>'}).join('')+'</select>'+
  '<label for="f_name">Name on the paper</label><input class="in" id="f_name" value="'+esc(f.name)+'" placeholder="e.g. Activa insurance">'+
@@ -491,6 +507,7 @@ function modal(){var m=view.modal;if(!m)return'';var b='';
  if(m.t==='em'){var ds=S.docs.filter(function(d){return TYPES[d.type][2]});
   b='<h2>Emergency papers</h2><p class="note" style="margin-top:0">Key IDs and insurance, ready to show a hospital, police or bank.</p>'+(ds.map(function(d){return'<div class="em"><b>'+TYPES[d.type][1]+' '+esc(d.name)+'</b><br><span class="note">'+esc(mname(d.member))+' · '+esc(d.num||'no number saved')+'</span>'+pagesView(d)+'</div>'}).join('')||'<div class="empty">Add Aadhaar, PAN, passport or insurance to see them here.</div>')+'<div class="acts"><button class="btn g" data-a="close">Close</button></div>'}
  if(m.t==='mem'){b='<h2>Add a family member</h2><label for="f_mn">Name</label><input class="in" id="f_mn" placeholder="e.g. Dadi"><div class="acts"><button class="btn" data-a="savem">Add person</button><button class="btn g" data-a="close">Cancel</button></div>'}
+ if(m.t==='info'){b='<h2>Family sync</h2><p>Family sync works in the Claude version of Kagaz, where signed-in family members share one vault. This standalone app keeps everything on this phone.</p><p>To move papers to another phone, use Backup and restore. AI photo reading also needs the Claude version.</p><div class="acts"><button class="btn" data-a="bkm">Open Backup and restore</button><button class="btn g" data-a="close">Close</button></div>'}
  if(m.t==='fam'){b=famHtml()}
  if(m.t==='enc'){b=encHtml()}
  if(m.t==='bk'){b=bkHtml()}
@@ -565,7 +582,7 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-a]')
  else if(a==='seccancel'){stopSync();view.modal=null;toast('Sync is off on this phone')}
  else if(a==='scan'){scanDo();return}
  else if(a==='shareplan'){sharePlan();return}
- else if(a==='fam'){view.modal={t:'fam'};loadNames()}
+ else if(a==='fam'){if(!(window.claude&&window.claude.use)){view.modal={t:'info'}}else{view.modal={t:'fam'};loadNames()}}
  else if(a==='synon'){startSync();return}
  else if(a==='synoff'){stopSync();toast('Sync is off on this phone')}
  else if(a==='clean'){S.docs=S.docs.filter(function(x){return SAMPLE_D.indexOf(x.id)<0});S.items=S.items.filter(function(x){return SAMPLE_I.indexOf(x.id)<0});save();toast('Sample papers removed')}
@@ -596,11 +613,11 @@ document.addEventListener('click',function(e){var t=e.target.closest('[data-a]')
  render()});
 try{PIN=JSON.parse(localStorage.getItem('kagaz.pin'))}catch(e){PIN=null}
 if(!PIN||!PIN.h)PIN=null;try{PROF=JSON.parse(localStorage.getItem('kagaz.profile'))}catch(e){PROF=null}if(!PROF||!PROF.name)PROF=null;view.locked=!!PIN&&!!PROF;view.auth=(!PIN||!PROF)?'new':'';
-document.addEventListener('visibilitychange',function(){if(document.hidden&&PIN&&!view.locked){view.locked=true;view.modal=null;pinbuf='';pmsg='';render()}});
+document.addEventListener('visibilitychange',function(){if(document.hidden)lockNow()});
 document.addEventListener('keydown',function(e){if(!view.locked)return;if(/^\d$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('⌫')});
 document.addEventListener('visibilitychange',function(){if(!document.hidden)checkAlerts()});
 var lastBeat=Date.now();
-function lockNow(){if(PIN&&PROF&&!view.auth&&!view.locked){view.locked=true;view.modal=null;pinbuf='';pmsg='';render()}}
+function lockNow(){if(Date.now()<pickUntil)return;if(PIN&&PROF&&!view.auth&&!view.locked){view.locked=true;view.modal=null;pinbuf='';pmsg='';render()}}
 window.addEventListener('pagehide',lockNow);
 window.addEventListener('pageshow',function(e){if(e.persisted)lockNow()});
 document.addEventListener('freeze',lockNow);
